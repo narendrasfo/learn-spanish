@@ -1,0 +1,11 @@
+{
+  "name": "Learn Spanish in 60 Days — English to Spanish Course",
+  "short_name": "Spanish 60",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#dc2626",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

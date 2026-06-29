@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1000 Essential English-Spanish Words</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#dc2626">
+<meta name="description" content="Learn 1000 essential English to Spanish words with pronunciation guides and example sentences.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--red-600:#dc2626;--red-700:#b91c1c;--red-800:#991b1b;--red-50:#fef2f2;--red-100:#fee2e2;--amber-400:#f59e0b;--amber-500:#d97706;--amber-50:#fffbeb;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--green-500:#22c55e;--green-100:#dcfce7;--green-700:#15803d;--radius:12px;--shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);--shadow-md:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.6;min-height:100vh}
+a{color:var(--red-600);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--red-700),var(--red-600));color:#fff;padding:0;box-shadow:0 4px 12px rgba(220,38,38,.3)}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;flex-wrap:wrap;gap:8px}
+.back-link{color:rgba(255,255,255,.85);font-size:.85rem;display:flex;align-items:center;gap:4px;transition:color .2s}
+.back-link:hover{color:#fff;text-decoration:none}
+.header-title{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;text-align:center}
+.header-title span{color:var(--amber-400)}
+.progress-badge{background:rgba(255,255,255,.18);padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.search-bar{padding:0 20px 12px}
+.search-input{width:100%;padding:10px 16px 10px 42px;border:none;border-radius:10px;font-size:.95rem;background:rgba(255,255,255,.95);color:var(--gray-800);outline:none;font-family:'Inter',sans-serif;transition:box-shadow .2s}
+.search-input:focus{box-shadow:0 0 0 3px rgba(245,158,11,.5)}
+.search-wrap{position:relative}
+.search-icon{position:absolute;left:32px;top:50%;transform:translateY(-50%);color:var(--gray-400);pointer-events:none}
+
+/* Category Nav */
+.cat-nav{background:#fff;border-bottom:1px solid var(--gray-200);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-nav-inner{display:flex;gap:4px;padding:8px 16px;min-width:max-content}
+.cat-btn{padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:600;border:none;background:var(--gray-100);color:var(--gray-600);cursor:pointer;white-space:nowrap;transition:all .2s;font-family:'Inter',sans-serif}
+.cat-btn:hover,.cat-btn.active{background:var(--red-600);color:#fff}
+
+/* Main */
+.main{max-width:900px;margin:0 auto;padding:16px}
+
+/* Category Card */
+.category{margin-bottom:20px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--gray-200)}
+.cat-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;user-select:none;transition:background .2s;gap:12px}
+.cat-header:hover{background:var(--gray-50)}
+.cat-header-left{display:flex;align-items:center;gap:12px;min-width:0}
+.cat-emoji{font-size:1.5rem;flex-shrink:0}
+.cat-name{font-size:1.05rem;font-weight:700;color:var(--gray-800)}
+.cat-count{font-size:.75rem;color:var(--gray-400);font-weight:500}
+.cat-learned{font-size:.75rem;color:var(--green-500);font-weight:600;white-space:nowrap}
+.chevron{width:20px;height:20px;transition:transform .3s;flex-shrink:0;color:var(--gray-400)}
+.category.open .chevron{transform:rotate(180deg)}
+.cat-body{display:none;border-top:1px solid var(--gray-100)}
+.category.open .cat-body{display:block}
+
+/* Word Row */
+.word-row{display:grid;grid-template-columns:1fr 1fr;padding:12px 20px;border-bottom:1px solid var(--gray-100);cursor:pointer;transition:background .15s;align-items:start;gap:8px}
+.word-row:last-child{border-bottom:none}
+.word-row:hover{background:var(--red-50)}
+.word-row.learned{background:var(--green-100)}
+.word-row.learned .word-en{color:var(--green-700)}
+.word-en{font-weight:600;color:var(--gray-800);font-size:.95rem}
+.word-es{color:var(--red-700);font-weight:600;font-size:.95rem}
+.word-pron{color:var(--gray-400);font-size:.78rem;font-style:italic;display:block;margin-top:1px}
+.word-example{font-size:.78rem;color:var(--gray-500);margin-top:3px;line-height:1.4}
+.word-example b{color:var(--gray-600);font-weight:500}
+.check-mark{display:none;color:var(--green-500);font-weight:700;font-size:.85rem}
+.word-row.learned .check-mark{display:inline}
+.word-row.hidden{display:none}
+
+/* Stats */
+.stats-bar{display:flex;gap:12px;justify-content:center;padding:12px;flex-wrap:wrap}
+.stat{text-align:center;padding:8px 16px;background:var(--gray-50);border-radius:8px}
+.stat-num{font-size:1.3rem;font-weight:800;color:var(--red-600)}
+.stat-label{font-size:.7rem;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em}
+
+/* Footer */
+.footer{text-align:center;padding:40px 20px;color:var(--gray-400);font-size:.8rem}
+
+/* Print */
+@media print{
+ .site-header,.cat-nav,.search-bar,.footer,.back-link,.progress-badge,.chevron,.check-mark{display:none!important}
+ .category,.cat-body{display:block!important;break-inside:avoid}
+ .word-row{padding:4px 8px;font-size:.8rem}
+ .main{max-width:100%;padding:0}
+ body{background:#fff}
+}
+/* Mobile */
+@media(max-width:640px){
+ .header-top{padding:10px 14px}
+ .header-title{font-size:1.1rem}
+ .search-bar{padding:0 14px 10px}
+ .main{padding:10px}
+ .cat-header{padding:14px 16px}
+ .word-row{grid-template-columns:1fr;padding:10px 16px}
+}
+/* Voice */
+.speak-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:none;border-radius:50%;background:var(--red-50);color:var(--red-600);cursor:pointer;font-size:12px;transition:all .2s;flex-shrink:0;vertical-align:middle;margin-left:4px}
+.speak-btn:hover{background:var(--red-600);color:#fff}
+.speak-btn.playing{background:var(--red-600);color:#fff;animation:pulse-v 1s infinite}
+@keyframes pulse-v{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.speed-ctrl{display:flex;align-items:center;gap:4px;font-size:.75rem;color:rgba(255,255,255,.8)}
+.speed-ctrl select{padding:2px 6px;border:none;border-radius:6px;font-size:.75rem;background:rgba(255,255,255,.9);cursor:pointer;min-height:28px}
+@media print{.speak-btn,.speed-ctrl{display:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="header-top">
+  <a href="index.html" class="back-link"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg> Back to Course</a>
+  <div class="header-title">1000 Essential <span>English-Spanish</span> Words</div>
+  <div class="speed-ctrl"><label for="spd">Speed:</label><select id="spd"><option value="0.5">Slow</option><option value="0.8" selected>Normal</option><option value="1.1">Fast</option></select></div>
+  <div class="progress-badge" id="progressBadge">0 / 1000 learned</div>
+ </div>
+ <div class="search-bar">
+  <div class="search-wrap">
+   <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+   <input type="text" class="search-input" id="searchInput" placeholder="Search English or Spanish words..." autocomplete="off">
+  </div>
+ </div>
+</header>
+
+<nav class="cat-nav" id="catNav"><div class="cat-nav-inner" id="catNavInner"></div></nav>
+
+<main class="main" id="mainContent"></main>
+
+<footer class="footer">Made with care for language learners. 1000 essential words to get you started in Spanish.</footer>
+
+<script>
+// ===== WORD DATA =====
+const CATEGORIES = [
+// 1. Greetings & Basics (50)
+{name:"Greetings & Basics",emoji:"👋",words:[
+["Hello","Hola","OH-lah","Hello, how are you?","Hola, ¿cómo estás?"],
+["Goodbye","Adiós","ah-dee-OHS","Goodbye, see you tomorrow.","Adiós, nos vemos mañana."],
+["Please","Por favor","por fah-VOR","Please sit down.","Por favor, siéntate."],
+["Thank you","Gracias","GRAH-see-ahs","Thank you very much.","Muchas gracias."],
+["Yes","Sí","SEE","Yes, I agree.","Sí, estoy de acuerdo."],
+["No","No","NOH","No, thank you.","No, gracias."],
+["Good morning","Buenos días","BWEH-nohs DEE-ahs","Good morning, class.","Buenos días, clase."],
+["Good afternoon","Buenas tardes","BWEH-nahs TAR-dehs","Good afternoon, sir.","Buenas tardes, señor."],
+["Good night","Buenas noches","BWEH-nahs NOH-chehs","Good night, sleep well.","Buenas noches, duerme bien."],
+["Excuse me","Disculpe","dees-KOOL-peh","Excuse me, where is the bank?","Disculpe, ¿dónde está el banco?"],
+["Sorry","Lo siento","loh see-EHN-toh","Sorry, I made a mistake.","Lo siento, cometí un error."],
+["You're welcome","De nada","deh NAH-dah","You're welcome, my friend.","De nada, amigo."],
+["How are you?","¿Cómo estás?","KOH-moh ehs-TAHS","How are you today?","¿Cómo estás hoy?"],
+["Fine","Bien","bee-EHN","I am fine.","Estoy bien."],
+["Bad","Mal","MAHL","I feel bad.","Me siento mal."],
+["Name","Nombre","NOHM-breh","What is your name?","¿Cuál es tu nombre?"],
+["My name is","Me llamo","meh YAH-moh","My name is Carlos.","Me llamo Carlos."],
+["Nice to meet you","Mucho gusto","MOO-choh GOOS-toh","Nice to meet you, Ana.","Mucho gusto, Ana."],
+["See you later","Hasta luego","AHS-tah LWEH-goh","See you later at the park.","Hasta luego en el parque."],
+["See you tomorrow","Hasta mañana","AHS-tah mah-NYAH-nah","See you tomorrow at school.","Hasta mañana en la escuela."],
+["Good","Bueno","BWEH-noh","This food is good.","Esta comida es buena."],
+["Welcome","Bienvenido","bee-ehn-veh-NEE-doh","Welcome to our home.","Bienvenido a nuestra casa."],
+["Help","Ayuda","ah-YOO-dah","I need help please.","Necesito ayuda por favor."],
+["Friend","Amigo","ah-MEE-goh","He is my friend.","Él es mi amigo."],
+["Man","Hombre","OHM-breh","That man is tall.","Ese hombre es alto."],
+["Woman","Mujer","moo-HEHR","The woman is reading.","La mujer está leyendo."],
+["Boy","Niño","NEE-nyoh","The boy plays soccer.","El niño juega fútbol."],
+["Girl","Niña","NEE-nyah","The girl is singing.","La niña está cantando."],
+["Sir","Señor","seh-NYOR","Good afternoon, sir.","Buenas tardes, señor."],
+["Ma'am","Señora","seh-NYOR-ah","Ma'am, your table is ready.","Señora, su mesa está lista."],
+["Miss","Señorita","seh-nyor-EE-tah","Miss, can you help me?","Señorita, ¿puede ayudarme?"],
+["Mr.","Señor","seh-NYOR","Mr. García is my teacher.","El señor García es mi maestro."],
+["Mrs.","Señora","seh-NYOR-ah","Mrs. López lives here.","La señora López vive aquí."],
+["I","Yo","YOH","I am happy.","Yo estoy feliz."],
+["You","Tú","TOO","You are my friend.","Tú eres mi amigo."],
+["He","Él","EHL","He works here.","Él trabaja aquí."],
+["She","Ella","EH-yah","She speaks Spanish.","Ella habla español."],
+["We","Nosotros","noh-SOH-trohs","We are students.","Nosotros somos estudiantes."],
+["They","Ellos","EH-yohs","They live in Madrid.","Ellos viven en Madrid."],
+["It","Eso","EH-soh","It is important.","Eso es importante."],
+["Here","Aquí","ah-KEE","Come here please.","Ven aquí por favor."],
+["There","Allí","ah-YEE","The park is over there.","El parque está allí."],
+["Today","Hoy","OY","Today is Monday.","Hoy es lunes."],
+["Tomorrow","Mañana","mah-NYAH-nah","Tomorrow we travel.","Mañana viajamos."],
+["Yesterday","Ayer","ah-YEHR","Yesterday was sunny.","Ayer estuvo soleado."],
+["Now","Ahora","ah-OH-rah","I want to eat now.","Quiero comer ahora."],
+["Later","Más tarde","mahs TAR-deh","I will call you later.","Te llamaré más tarde."],
+["Always","Siempre","see-EHM-preh","She always smiles.","Ella siempre sonríe."],
+["Never","Nunca","NOON-kah","I never lie.","Nunca miento."],
+["Very","Muy","MOO-ee","It is very hot today.","Hoy hace mucho calor."]
+]},
+// 2. Numbers & Time (50)
+{name:"Numbers & Time",emoji:"🔢",words:[
+["One","Uno","OO-noh","I have one brother.","Tengo un hermano."],
+["Two","Dos","DOHS","She has two cats.","Ella tiene dos gatos."],
+["Three","Tres","TREHS","Three friends came.","Vinieron tres amigos."],
+["Four","Cuatro","KWAH-troh","Four chairs at the table.","Cuatro sillas en la mesa."],
+["Five","Cinco","SEEN-koh","Five minutes left.","Quedan cinco minutos."],
+["Six","Seis","SAYS","Six eggs, please.","Seis huevos, por favor."],
+["Seven","Siete","see-EH-teh","Seven days in a week.","Siete días en una semana."],
+["Eight","Ocho","OH-choh","It starts at eight.","Empieza a las ocho."],
+["Nine","Nueve","NWEH-veh","Nine students passed.","Nueve estudiantes aprobaron."],
+["Ten","Diez","dee-EHS","Count to ten.","Cuenta hasta diez."],
+["Eleven","Once","OHN-seh","She is eleven years old.","Ella tiene once años."],
+["Twelve","Doce","DOH-seh","Twelve months in a year.","Doce meses en un año."],
+["Twenty","Veinte","VAYN-teh","I am twenty years old.","Tengo veinte años."],
+["Thirty","Treinta","TRAYN-tah","Thirty students in class.","Treinta estudiantes en clase."],
+["Forty","Cuarenta","kwah-REHN-tah","He is forty years old.","Él tiene cuarenta años."],
+["Fifty","Cincuenta","seen-KWEHN-tah","Fifty pages to read.","Cincuenta páginas por leer."],
+["Hundred","Cien","see-EHN","A hundred people came.","Vinieron cien personas."],
+["Thousand","Mil","MEEL","A thousand stars.","Mil estrellas."],
+["First","Primero","pree-MEH-roh","He arrived first.","Él llegó primero."],
+["Last","Último","OOL-tee-moh","The last day of the month.","El último día del mes."],
+["Half","Medio","MEH-dee-oh","Half a glass of water.","Medio vaso de agua."],
+["Time","Tiempo","tee-EHM-poh","Time goes fast.","El tiempo pasa rápido."],
+["Hour","Hora","OH-rah","One hour until dinner.","Una hora hasta la cena."],
+["Minute","Minuto","mee-NOO-toh","Wait a minute.","Espera un minuto."],
+["Second","Segundo","seh-GOON-doh","Just one second.","Solo un segundo."],
+["Day","Día","DEE-ah","What a beautiful day.","Qué bonito día."],
+["Week","Semana","seh-MAH-nah","Next week we rest.","La semana que viene descansamos."],
+["Month","Mes","MEHS","This month is long.","Este mes es largo."],
+["Year","Año","AH-nyoh","Happy New Year!","¡Feliz Año Nuevo!"],
+["Monday","Lunes","LOO-nehs","Monday is the first day.","El lunes es el primer día."],
+["Tuesday","Martes","MAR-tehs","I work on Tuesday.","Trabajo el martes."],
+["Wednesday","Miércoles","mee-EHR-koh-lehs","Wednesday is midweek.","El miércoles es mitad de semana."],
+["Thursday","Jueves","HWEH-vehs","Thursday evening we cook.","El jueves por la noche cocinamos."],
+["Friday","Viernes","vee-EHR-nehs","Friday is my favorite day.","El viernes es mi día favorito."],
+["Saturday","Sábado","SAH-bah-doh","Saturday we go to the beach.","El sábado vamos a la playa."],
+["Sunday","Domingo","doh-MEEN-goh","Sunday is for rest.","El domingo es para descansar."],
+["January","Enero","eh-NEH-roh","January is cold.","Enero es frío."],
+["February","Febrero","feh-BREH-roh","February is short.","Febrero es corto."],
+["March","Marzo","MAR-soh","Spring starts in March.","La primavera empieza en marzo."],
+["April","Abril","ah-BREEL","April showers bring flowers.","Las lluvias de abril traen flores."],
+["May","Mayo","MAH-yoh","May is beautiful.","Mayo es hermoso."],
+["June","Junio","HOO-nee-oh","June starts summer.","Junio empieza el verano."],
+["July","Julio","HOO-lee-oh","July is very hot.","Julio es muy caluroso."],
+["August","Agosto","ah-GOHS-toh","August vacation time.","Agosto, tiempo de vacaciones."],
+["September","Septiembre","sehp-tee-EHM-breh","September, back to school.","Septiembre, de vuelta al colegio."],
+["October","Octubre","ohk-TOO-breh","October leaves fall.","En octubre caen las hojas."],
+["November","Noviembre","noh-vee-EHM-breh","November is cool.","Noviembre es fresco."],
+["December","Diciembre","dee-see-EHM-breh","December is festive.","Diciembre es festivo."],
+["Morning","Mañana","mah-NYAH-nah","I jog every morning.","Corro cada mañana."],
+["Afternoon","Tarde","TAR-deh","The afternoon is warm.","La tarde es cálida."]
+]},
+// 3. Family & People (50)
+{name:"Family & People",emoji:"👨‍👩‍👧‍👦",words:[
+["Mother","Madre","MAH-dreh","My mother cooks well.","Mi madre cocina bien."],
+["Father","Padre","PAH-dreh","My father works hard.","Mi padre trabaja mucho."],
+["Son","Hijo","EE-hoh","Their son is a doctor.","Su hijo es doctor."],
+["Daughter","Hija","EE-hah","My daughter loves music.","Mi hija ama la música."],
+["Brother","Hermano","ehr-MAH-noh","My brother is older.","Mi hermano es mayor."],
+["Sister","Hermana","ehr-MAH-nah","My sister studies law.","Mi hermana estudia derecho."],
+["Grandfather","Abuelo","ah-BWEH-loh","My grandfather tells stories.","Mi abuelo cuenta historias."],
+["Grandmother","Abuela","ah-BWEH-lah","Grandmother bakes cookies.","La abuela hornea galletas."],
+["Uncle","Tío","TEE-oh","My uncle lives in Mexico.","Mi tío vive en México."],
+["Aunt","Tía","TEE-ah","My aunt is a nurse.","Mi tía es enfermera."],
+["Cousin","Primo","PREE-moh","My cousin visits often.","Mi primo nos visita seguido."],
+["Nephew","Sobrino","soh-BREE-noh","My nephew is five.","Mi sobrino tiene cinco años."],
+["Niece","Sobrina","soh-BREE-nah","My niece dances ballet.","Mi sobrina baila ballet."],
+["Husband","Esposo","ehs-POH-soh","Her husband is kind.","Su esposo es amable."],
+["Wife","Esposa","ehs-POH-sah","My wife loves travel.","Mi esposa ama viajar."],
+["Baby","Bebé","beh-BEH","The baby is sleeping.","El bebé está durmiendo."],
+["Child","Niño","NEE-nyoh","The child is playing.","El niño está jugando."],
+["Children","Niños","NEE-nyohs","The children are happy.","Los niños están felices."],
+["Family","Familia","fah-MEE-lee-ah","Family is important.","La familia es importante."],
+["Parents","Padres","PAH-drehs","My parents are traveling.","Mis padres están viajando."],
+["Grandparents","Abuelos","ah-BWEH-lohs","My grandparents live nearby.","Mis abuelos viven cerca."],
+["Person","Persona","pehr-SOH-nah","She is a nice person.","Ella es una buena persona."],
+["People","Gente","HEHN-teh","Many people came.","Vino mucha gente."],
+["Neighbor","Vecino","veh-SEE-noh","Our neighbor is friendly.","Nuestro vecino es amigable."],
+["Teacher","Maestro","mah-EHS-troh","The teacher explains well.","El maestro explica bien."],
+["Student","Estudiante","ehs-too-dee-AHN-teh","The student studies hard.","El estudiante estudia mucho."],
+["Doctor","Doctor","dohk-TOR","The doctor will see you.","El doctor te atenderá."],
+["Nurse","Enfermera","ehn-fehr-MEH-rah","The nurse helps patients.","La enfermera ayuda a los pacientes."],
+["Lawyer","Abogado","ah-boh-GAH-doh","The lawyer won the case.","El abogado ganó el caso."],
+["Engineer","Ingeniero","een-heh-nee-EH-roh","My father is an engineer.","Mi padre es ingeniero."],
+["Boss","Jefe","HEH-feh","The boss approved the plan.","El jefe aprobó el plan."],
+["Worker","Trabajador","trah-bah-hah-DOR","He is a hard worker.","Él es un buen trabajador."],
+["King","Rey","RRAY","The king rules the land.","El rey gobierna la tierra."],
+["Queen","Reina","RRAY-nah","The queen is wise.","La reina es sabia."],
+["Boyfriend","Novio","NOH-vee-oh","Her boyfriend is tall.","Su novio es alto."],
+["Girlfriend","Novia","NOH-vee-ah","His girlfriend sings well.","Su novia canta bien."],
+["Couple","Pareja","pah-REH-hah","The couple dances tango.","La pareja baila tango."],
+["Guest","Invitado","een-vee-TAH-doh","The guest arrived late.","El invitado llegó tarde."],
+["Stranger","Extraño","ehks-TRAH-nyoh","Don't talk to strangers.","No hables con extraños."],
+["Enemy","Enemigo","eh-neh-MEE-goh","He has no enemies.","Él no tiene enemigos."],
+["Team","Equipo","eh-KEE-poh","Our team won the game.","Nuestro equipo ganó el juego."],
+["Group","Grupo","GROO-poh","A group of friends.","Un grupo de amigos."],
+["Teenager","Adolescente","ah-doh-leh-SEHN-teh","The teenager is studying.","El adolescente está estudiando."],
+["Adult","Adulto","ah-DOOL-toh","Only for adults.","Solo para adultos."],
+["Elderly","Anciano","ahn-see-AH-noh","The elderly man rests.","El anciano descansa."],
+["Twin","Gemelo","heh-MEH-loh","My twin looks like me.","Mi gemelo se parece a mí."],
+["Godfather","Padrino","pah-DREE-noh","My godfather gave me a gift.","Mi padrino me dio un regalo."],
+["Godmother","Madrina","mah-DREE-nah","My godmother is kind.","Mi madrina es amable."],
+["Partner","Socio","SOH-see-oh","He is my business partner.","Él es mi socio de negocios."],
+["Stepmother","Madrastra","mah-DRAHS-trah","My stepmother is loving.","Mi madrastra es cariñosa."]
+]},
+// 4. Food & Drinks (80)
+{name:"Food & Drinks",emoji:"🍽️",words:[
+["Water","Agua","AH-gwah","I drink water every day.","Bebo agua todos los días."],
+["Bread","Pan","PAHN","Fresh bread for breakfast.","Pan fresco para el desayuno."],
+["Rice","Arroz","ah-RROHS","Rice with chicken.","Arroz con pollo."],
+["Meat","Carne","KAR-neh","I eat meat on weekends.","Como carne los fines de semana."],
+["Chicken","Pollo","POH-yoh","Grilled chicken is delicious.","El pollo a la parrilla es delicioso."],
+["Fish","Pescado","pehs-KAH-doh","Fresh fish at the market.","Pescado fresco en el mercado."],
+["Egg","Huevo","WEH-voh","Two eggs for breakfast.","Dos huevos para el desayuno."],
+["Milk","Leche","LEH-cheh","A glass of milk.","Un vaso de leche."],
+["Cheese","Queso","KEH-soh","I love cheese on pizza.","Me encanta el queso en la pizza."],
+["Butter","Mantequilla","mahn-teh-KEE-yah","Butter on the toast.","Mantequilla en la tostada."],
+["Sugar","Azúcar","ah-SOO-kar","Sugar in my coffee.","Azúcar en mi café."],
+["Salt","Sal","SAHL","Pass the salt, please.","Pasa la sal, por favor."],
+["Pepper","Pimienta","pee-mee-EHN-tah","Add pepper to taste.","Añade pimienta al gusto."],
+["Coffee","Café","kah-FEH","I need my morning coffee.","Necesito mi café matutino."],
+["Tea","Té","TEH","Green tea is healthy.","El té verde es saludable."],
+["Juice","Jugo","HOO-goh","Orange juice, please.","Jugo de naranja, por favor."],
+["Beer","Cerveza","sehr-VEH-sah","A cold beer, please.","Una cerveza fría, por favor."],
+["Wine","Vino","VEE-noh","Red wine with dinner.","Vino tinto con la cena."],
+["Apple","Manzana","mahn-SAH-nah","An apple a day.","Una manzana al día."],
+["Banana","Plátano","PLAH-tah-noh","I eat a banana for energy.","Como un plátano para tener energía."],
+["Orange","Naranja","nah-RAHN-hah","The orange is sweet.","La naranja es dulce."],
+["Tomato","Tomate","toh-MAH-teh","Tomato sauce for pasta.","Salsa de tomate para pasta."],
+["Potato","Papa","PAH-pah","Fried potatoes are tasty.","Las papas fritas son sabrosas."],
+["Onion","Cebolla","seh-BOH-yah","Chop the onion finely.","Pica la cebolla finamente."],
+["Lettuce","Lechuga","leh-CHOO-gah","A fresh lettuce salad.","Una ensalada de lechuga fresca."],
+["Carrot","Zanahoria","sah-nah-OH-ree-ah","Carrots are good for your eyes.","Las zanahorias son buenas para la vista."],
+["Soup","Sopa","SOH-pah","Hot soup on a cold day.","Sopa caliente en un día frío."],
+["Salad","Ensalada","ehn-sah-LAH-dah","I want a green salad.","Quiero una ensalada verde."],
+["Sandwich","Sándwich","SAHND-weech","A ham sandwich.","Un sándwich de jamón."],
+["Pizza","Pizza","PEET-sah","We order pizza on Friday.","Pedimos pizza el viernes."],
+["Fruit","Fruta","FROO-tah","Eat more fruit.","Come más fruta."],
+["Vegetable","Verdura","vehr-DOO-rah","Vegetables are healthy.","Las verduras son saludables."],
+["Cake","Pastel","pahs-TEHL","Birthday cake.","Pastel de cumpleaños."],
+["Ice cream","Helado","eh-LAH-doh","Chocolate ice cream, please.","Helado de chocolate, por favor."],
+["Cookie","Galleta","gah-YEH-tah","Homemade cookies.","Galletas caseras."],
+["Chocolate","Chocolate","choh-koh-LAH-teh","I love dark chocolate.","Me encanta el chocolate oscuro."],
+["Breakfast","Desayuno","deh-sah-YOO-noh","Breakfast is at eight.","El desayuno es a las ocho."],
+["Lunch","Almuerzo","ahl-MWEHR-soh","Lunch break at noon.","Pausa de almuerzo al mediodía."],
+["Dinner","Cena","SEH-nah","Dinner is ready.","La cena está lista."],
+["Snack","Merienda","meh-ree-EHN-dah","Time for a snack.","Hora de la merienda."],
+["Fork","Tenedor","teh-neh-DOR","Use a fork and knife.","Usa tenedor y cuchillo."],
+["Knife","Cuchillo","koo-CHEE-yoh","A sharp knife.","Un cuchillo afilado."],
+["Spoon","Cuchara","koo-CHAH-rah","A soup spoon.","Una cuchara de sopa."],
+["Plate","Plato","PLAH-toh","A clean plate.","Un plato limpio."],
+["Glass","Vaso","VAH-soh","A glass of water.","Un vaso de agua."],
+["Cup","Taza","TAH-sah","A cup of coffee.","Una taza de café."],
+["Bottle","Botella","boh-TEH-yah","A bottle of wine.","Una botella de vino."],
+["Menu","Menú","meh-NOO","May I see the menu?","¿Puedo ver el menú?"],
+["Recipe","Receta","reh-SEH-tah","My grandmother's recipe.","La receta de mi abuela."],
+["Kitchen","Cocina","koh-SEE-nah","The kitchen is clean.","La cocina está limpia."],
+["Restaurant","Restaurante","rrehs-tow-RAHN-teh","A nice restaurant.","Un buen restaurante."],
+["Waiter","Mesero","meh-SEH-roh","The waiter took our order.","El mesero tomó nuestra orden."],
+["Bill","Cuenta","KWEHN-tah","The bill, please.","La cuenta, por favor."],
+["Tip","Propina","proh-PEE-nah","Leave a good tip.","Deja una buena propina."],
+["Hungry","Hambriento","ahm-bree-EHN-toh","I am very hungry.","Tengo mucha hambre."],
+["Thirsty","Sediento","seh-dee-EHN-toh","I am thirsty.","Tengo sed."],
+["Delicious","Delicioso","deh-lee-see-OH-soh","This is delicious!","¡Esto es delicioso!"],
+["Lemon","Limón","lee-MOHN","Lemon juice is sour.","El jugo de limón es agrio."],
+["Grape","Uva","OO-vah","Grapes make wine.","Las uvas hacen vino."],
+["Strawberry","Fresa","FREH-sah","Strawberry jam is sweet.","La mermelada de fresa es dulce."],
+["Pineapple","Piña","PEE-nyah","Tropical pineapple juice.","Jugo tropical de piña."],
+["Corn","Maíz","mah-EES","Fresh corn on the grill.","Maíz fresco a la parrilla."],
+["Bean","Frijol","free-HOHL","Black bean soup.","Sopa de frijol negro."],
+["Garlic","Ajo","AH-hoh","Garlic adds flavor.","El ajo añade sabor."],
+["Ham","Jamón","hah-MOHN","Spanish ham is famous.","El jamón español es famoso."],
+["Pork","Cerdo","SEHR-doh","Roast pork for dinner.","Cerdo asado para cenar."],
+["Beef","Res","RREHS","Beef stew is hearty.","El estofado de res es sustancioso."],
+["Shrimp","Camarón","kah-mah-ROHN","Grilled shrimp on the coast.","Camarón a la parrilla en la costa."],
+["Soda","Refresco","reh-FREHS-koh","A cold soda.","Un refresco frío."],
+["Oil","Aceite","ah-SAY-teh","Olive oil for cooking.","Aceite de oliva para cocinar."],
+["Vinegar","Vinagre","vee-NAH-greh","Vinegar in the salad.","Vinagre en la ensalada."],
+["Flour","Harina","ah-REE-nah","Wheat flour for bread.","Harina de trigo para pan."],
+["Sauce","Salsa","SAHL-sah","Hot sauce on tacos.","Salsa picante en los tacos."],
+["Dessert","Postre","POHS-treh","Dessert after dinner.","Postre después de la cena."],
+["Taste","Sabor","sah-BOR","It has a nice taste.","Tiene buen sabor."],
+["Sweet","Dulce","DOOL-seh","This candy is sweet.","Este dulce es dulce."],
+["Spicy","Picante","pee-KAHN-teh","The salsa is spicy.","La salsa está picante."],
+["Bitter","Amargo","ah-MAR-goh","The coffee is bitter.","El café está amargo."],
+["Sour","Agrio","AH-gree-oh","The lemon is sour.","El limón es agrio."],
+["Fresh","Fresco","FREHS-koh","Fresh vegetables.","Verduras frescas."]
+]},
+// 5. Home & Objects (60)
+{name:"Home & Objects",emoji:"🏠",words:[
+["House","Casa","KAH-sah","My house is big.","Mi casa es grande."],
+["Room","Habitación","ah-bee-tah-see-OHN","My room is clean.","Mi habitación está limpia."],
+["Bedroom","Dormitorio","dor-mee-TOH-ree-oh","The bedroom has a window.","El dormitorio tiene una ventana."],
+["Bathroom","Baño","BAH-nyoh","The bathroom is upstairs.","El baño está arriba."],
+["Kitchen","Cocina","koh-SEE-nah","The kitchen smells great.","La cocina huele bien."],
+["Living room","Sala","SAH-lah","We relax in the living room.","Descansamos en la sala."],
+["Door","Puerta","PWEHR-tah","Close the door, please.","Cierra la puerta, por favor."],
+["Window","Ventana","vehn-TAH-nah","Open the window.","Abre la ventana."],
+["Table","Mesa","MEH-sah","Put it on the table.","Ponlo en la mesa."],
+["Chair","Silla","SEE-yah","Sit on the chair.","Siéntate en la silla."],
+["Bed","Cama","KAH-mah","The bed is comfortable.","La cama es cómoda."],
+["Lamp","Lámpara","LAHM-pah-rah","Turn on the lamp.","Enciende la lámpara."],
+["Mirror","Espejo","ehs-PEH-hoh","Look in the mirror.","Mírate en el espejo."],
+["Floor","Piso","PEE-soh","The floor is wet.","El piso está mojado."],
+["Wall","Pared","pah-REHD","Hang the picture on the wall.","Cuelga el cuadro en la pared."],
+["Roof","Techo","TEH-choh","The roof needs repair.","El techo necesita reparación."],
+["Stairs","Escaleras","ehs-kah-LEH-rahs","Go up the stairs.","Sube las escaleras."],
+["Garden","Jardín","har-DEEN","A beautiful garden.","Un hermoso jardín."],
+["Key","Llave","YAH-veh","Where are my keys?","¿Dónde están mis llaves?"],
+["Lock","Cerradura","seh-rrah-DOO-rah","The lock is broken.","La cerradura está rota."],
+["Furniture","Muebles","MWEH-blehs","New furniture for the house.","Muebles nuevos para la casa."],
+["Sofa","Sofá","soh-FAH","Sit on the sofa.","Siéntate en el sofá."],
+["Closet","Armario","ar-MAH-ree-oh","Clothes in the closet.","Ropa en el armario."],
+["Shower","Ducha","DOO-chah","A hot shower.","Una ducha caliente."],
+["Towel","Toalla","toh-AH-yah","Pass me a towel.","Pásame una toalla."],
+["Soap","Jabón","hah-BOHN","Wash with soap.","Lava con jabón."],
+["Pillow","Almohada","ahl-moh-AH-dah","A soft pillow.","Una almohada suave."],
+["Blanket","Manta","MAHN-tah","A warm blanket.","Una manta caliente."],
+["Clock","Reloj","rreh-LOH","The clock says noon.","El reloj dice mediodía."],
+["Television","Televisión","teh-leh-vee-see-OHN","Watch television tonight.","Mira la televisión esta noche."],
+["Refrigerator","Refrigerador","rreh-free-heh-rah-DOR","Put it in the refrigerator.","Ponlo en el refrigerador."],
+["Oven","Horno","OR-noh","Bake in the oven.","Hornea en el horno."],
+["Trash","Basura","bah-SOO-rah","Take out the trash.","Saca la basura."],
+["Broom","Escoba","ehs-KOH-bah","Sweep with the broom.","Barre con la escoba."],
+["Scissors","Tijeras","tee-HEH-rahs","Cut with scissors.","Corta con tijeras."],
+["Candle","Vela","VEH-lah","Light the candle.","Enciende la vela."],
+["Picture","Cuadro","KWAH-droh","A picture on the wall.","Un cuadro en la pared."],
+["Shelf","Estante","ehs-TAHN-teh","Books on the shelf.","Libros en el estante."],
+["Curtain","Cortina","kor-TEE-nah","Open the curtains.","Abre las cortinas."],
+["Rug","Alfombra","ahl-FOHM-brah","A rug on the floor.","Una alfombra en el piso."],
+["Balcony","Balcón","bahl-KOHN","Coffee on the balcony.","Café en el balcón."],
+["Garage","Garaje","gah-RAH-heh","Park in the garage.","Estaciona en el garaje."],
+["Fence","Cerca","SEHR-kah","A wooden fence.","Una cerca de madera."],
+["Box","Caja","KAH-hah","Put it in the box.","Ponlo en la caja."],
+["Bag","Bolsa","BOHL-sah","A shopping bag.","Una bolsa de compras."],
+["Pen","Bolígrafo","boh-LEE-grah-foh","Write with a pen.","Escribe con un bolígrafo."],
+["Pencil","Lápiz","LAH-pees","Sharpen the pencil.","Afila el lápiz."],
+["Paper","Papel","pah-PEHL","A sheet of paper.","Una hoja de papel."],
+["Book","Libro","LEE-broh","Read a good book.","Lee un buen libro."],
+["Newspaper","Periódico","peh-ree-OH-dee-koh","The morning newspaper.","El periódico de la mañana."],
+["Letter","Carta","KAR-tah","Write a letter.","Escribe una carta."],
+["Envelope","Sobre","SOH-breh","Put the letter in the envelope.","Pon la carta en el sobre."],
+["Coin","Moneda","moh-NEH-dah","A silver coin.","Una moneda de plata."],
+["Ring","Anillo","ah-NEE-yoh","A gold ring.","Un anillo de oro."],
+["Umbrella","Paraguas","pah-RAH-gwahs","Take your umbrella.","Lleva tu paraguas."],
+["Gift","Regalo","rreh-GAH-loh","A birthday gift.","Un regalo de cumpleaños."],
+["Toy","Juguete","hoo-GEH-teh","A toy for the child.","Un juguete para el niño."],
+["Suitcase","Maleta","mah-LEH-tah","Pack the suitcase.","Haz la maleta."],
+["Tool","Herramienta","eh-rrah-mee-EHN-tah","Use the right tool.","Usa la herramienta correcta."],
+["Bucket","Cubo","KOO-boh","A bucket of water.","Un cubo de agua."]
+]},
+// 6. Body & Health (50)
+{name:"Body & Health",emoji:"🏥",words:[
+["Head","Cabeza","kah-BEH-sah","My head hurts.","Me duele la cabeza."],
+["Hair","Pelo","PEH-loh","She has long hair.","Ella tiene el pelo largo."],
+["Face","Cara","KAH-rah","Wash your face.","Lávate la cara."],
+["Eye","Ojo","OH-hoh","She has blue eyes.","Ella tiene ojos azules."],
+["Ear","Oreja","oh-REH-hah","My ear hurts.","Me duele la oreja."],
+["Nose","Nariz","nah-REES","A red nose from the cold.","Una nariz roja por el frío."],
+["Mouth","Boca","BOH-kah","Open your mouth.","Abre la boca."],
+["Tooth","Diente","dee-EHN-teh","Brush your teeth.","Cepíllate los dientes."],
+["Tongue","Lengua","LEHN-gwah","The tongue tastes food.","La lengua saborea la comida."],
+["Throat","Garganta","gar-GAHN-tah","My throat is sore.","Me duele la garganta."],
+["Neck","Cuello","KWEH-yoh","A stiff neck.","Un cuello rígido."],
+["Shoulder","Hombro","OHM-broh","My shoulder is sore.","Me duele el hombro."],
+["Arm","Brazo","BRAH-soh","Raise your arm.","Levanta el brazo."],
+["Hand","Mano","MAH-noh","Wash your hands.","Lávate las manos."],
+["Finger","Dedo","DEH-doh","I cut my finger.","Me corté el dedo."],
+["Chest","Pecho","PEH-choh","A pain in the chest.","Un dolor en el pecho."],
+["Stomach","Estómago","ehs-TOH-mah-goh","My stomach hurts.","Me duele el estómago."],
+["Back","Espalda","ehs-PAHL-dah","My back aches.","Me duele la espalda."],
+["Leg","Pierna","pee-EHR-nah","My leg is tired.","Mi pierna está cansada."],
+["Knee","Rodilla","rroh-DEE-yah","I hurt my knee.","Me lastimé la rodilla."],
+["Foot","Pie","PEE-eh","My foot is swollen.","Mi pie está hinchado."],
+["Heart","Corazón","koh-rah-SOHN","A healthy heart.","Un corazón sano."],
+["Blood","Sangre","SAHN-greh","A blood test.","Un análisis de sangre."],
+["Bone","Hueso","WEH-soh","A broken bone.","Un hueso roto."],
+["Skin","Piel","pee-EHL","Smooth skin.","Piel suave."],
+["Pain","Dolor","doh-LOR","I feel pain here.","Siento dolor aquí."],
+["Sick","Enfermo","ehn-FEHR-moh","He is sick today.","Él está enfermo hoy."],
+["Healthy","Saludable","sah-loo-DAH-bleh","Eat healthy food.","Come comida saludable."],
+["Medicine","Medicina","meh-dee-SEE-nah","Take your medicine.","Toma tu medicina."],
+["Pill","Pastilla","pahs-TEE-yah","Take one pill a day.","Toma una pastilla al día."],
+["Hospital","Hospital","ohs-pee-TAHL","Go to the hospital.","Ve al hospital."],
+["Pharmacy","Farmacia","far-MAH-see-ah","Buy it at the pharmacy.","Cómpralo en la farmacia."],
+["Fever","Fiebre","fee-EH-breh","She has a fever.","Ella tiene fiebre."],
+["Cold","Resfriado","rrehs-free-AH-doh","I caught a cold.","Me resfrié."],
+["Cough","Tos","TOHS","A bad cough.","Una tos fuerte."],
+["Allergy","Alergia","ah-LEHR-hee-ah","I have a peanut allergy.","Tengo alergia al maní."],
+["Pregnant","Embarazada","ehm-bah-rah-SAH-dah","She is pregnant.","Ella está embarazada."],
+["Wound","Herida","eh-REE-dah","Clean the wound.","Limpia la herida."],
+["Bandage","Venda","VEHN-dah","Put a bandage on it.","Ponle una venda."],
+["Appointment","Cita","SEE-tah","A doctor's appointment.","Una cita con el doctor."],
+["Diet","Dieta","dee-EH-tah","A balanced diet.","Una dieta balanceada."],
+["Exercise","Ejercicio","eh-hehr-SEE-see-oh","Exercise is important.","El ejercicio es importante."],
+["Rest","Descanso","dehs-KAHN-soh","You need rest.","Necesitas descanso."],
+["Breath","Respiración","rrehs-pee-rah-see-OHN","Take a deep breath.","Toma una respiración profunda."],
+["Weight","Peso","PEH-soh","Check your weight.","Revisa tu peso."],
+["Blind","Ciego","see-EH-goh","The blind man uses a cane.","El hombre ciego usa un bastón."],
+["Deaf","Sordo","SOR-doh","She is deaf in one ear.","Ella es sorda de un oído."],
+["Vaccine","Vacuna","vah-KOO-nah","Get the flu vaccine.","Ponte la vacuna de la gripe."],
+["Symptom","Síntoma","SEEN-toh-mah","What are your symptoms?","¿Cuáles son tus síntomas?"],
+["Surgery","Cirugía","see-roo-HEE-ah","He needs surgery.","Él necesita cirugía."]
+]},
+// 7. Clothing & Accessories (40)
+{name:"Clothing & Accessories",emoji:"👔",words:[
+["Shirt","Camisa","kah-MEE-sah","A white shirt.","Una camisa blanca."],
+["Pants","Pantalones","pahn-tah-LOH-nehs","Blue pants.","Pantalones azules."],
+["Dress","Vestido","vehs-TEE-doh","A red dress.","Un vestido rojo."],
+["Skirt","Falda","FAHL-dah","A long skirt.","Una falda larga."],
+["Shoes","Zapatos","sah-PAH-tohs","New shoes for school.","Zapatos nuevos para la escuela."],
+["Socks","Calcetines","kahl-seh-TEE-nehs","Clean socks.","Calcetines limpios."],
+["Hat","Sombrero","sohm-BREH-roh","Wear a hat in the sun.","Usa un sombrero en el sol."],
+["Coat","Abrigo","ah-BREE-goh","Put on your coat.","Ponte el abrigo."],
+["Jacket","Chaqueta","chah-KEH-tah","A leather jacket.","Una chaqueta de cuero."],
+["T-shirt","Camiseta","kah-mee-SEH-tah","A casual t-shirt.","Una camiseta casual."],
+["Sweater","Suéter","SWEH-tehr","A warm sweater.","Un suéter abrigado."],
+["Jeans","Jeans","YEENS","Comfortable jeans.","Jeans cómodos."],
+["Boots","Botas","BOH-tahs","Rain boots.","Botas de lluvia."],
+["Sandals","Sandalias","sahn-DAH-lee-ahs","Sandals for the beach.","Sandalias para la playa."],
+["Suit","Traje","TRAH-heh","A business suit.","Un traje de negocios."],
+["Tie","Corbata","kor-BAH-tah","A silk tie.","Una corbata de seda."],
+["Belt","Cinturón","seen-too-ROHN","A leather belt.","Un cinturón de cuero."],
+["Gloves","Guantes","GWAHN-tehs","Wear gloves in winter.","Usa guantes en invierno."],
+["Scarf","Bufanda","boo-FAHN-dah","A wool scarf.","Una bufanda de lana."],
+["Glasses","Gafas","GAH-fahs","Reading glasses.","Gafas de lectura."],
+["Sunglasses","Gafas de sol","GAH-fahs deh SOHL","Wear sunglasses outside.","Usa gafas de sol afuera."],
+["Watch","Reloj","rreh-LOH","A gold watch.","Un reloj de oro."],
+["Necklace","Collar","koh-YAR","A pearl necklace.","Un collar de perlas."],
+["Bracelet","Pulsera","pool-SEH-rah","A silver bracelet.","Una pulsera de plata."],
+["Earring","Arete","ah-REH-teh","Diamond earrings.","Aretes de diamante."],
+["Purse","Bolso","BOHL-soh","A leather purse.","Un bolso de cuero."],
+["Wallet","Cartera","kar-TEH-rah","My wallet is full.","Mi cartera está llena."],
+["Backpack","Mochila","moh-CHEE-lah","A school backpack.","Una mochila escolar."],
+["Underwear","Ropa interior","RROH-pah een-teh-ree-OR","Clean underwear.","Ropa interior limpia."],
+["Pajamas","Pijama","pee-HAH-mah","Put on your pajamas.","Ponte el pijama."],
+["Uniform","Uniforme","oo-nee-FOR-meh","School uniform.","Uniforme escolar."],
+["Pocket","Bolsillo","bohl-SEE-yoh","Keys in my pocket.","Llaves en mi bolsillo."],
+["Button","Botón","boh-TOHN","A missing button.","Un botón perdido."],
+["Zipper","Cremallera","kreh-mah-YEH-rah","The zipper is stuck.","La cremallera está atascada."],
+["Size","Talla","TAH-yah","What size do you wear?","¿Qué talla usas?"],
+["Cotton","Algodón","ahl-goh-DOHN","A cotton shirt.","Una camisa de algodón."],
+["Silk","Seda","SEH-dah","A silk blouse.","Una blusa de seda."],
+["Leather","Cuero","KWEH-roh","Leather shoes.","Zapatos de cuero."],
+["Fashion","Moda","MOH-dah","She follows fashion.","Ella sigue la moda."],
+["Outfit","Atuendo","ah-TWEHN-doh","A nice outfit.","Un buen atuendo."]
+]},
+// 8. Colors, Sizes & Descriptions (50)
+{name:"Colors, Sizes & Descriptions",emoji:"🎨",words:[
+["Red","Rojo","RROH-hoh","A red car.","Un carro rojo."],
+["Blue","Azul","ah-SOOL","The sky is blue.","El cielo es azul."],
+["Green","Verde","VEHR-deh","Green grass.","Hierba verde."],
+["Yellow","Amarillo","ah-mah-REE-yoh","A yellow flower.","Una flor amarilla."],
+["Black","Negro","NEH-groh","A black cat.","Un gato negro."],
+["White","Blanco","BLAHN-koh","White snow.","Nieve blanca."],
+["Brown","Marrón","mah-RROHN","Brown eyes.","Ojos marrones."],
+["Pink","Rosa","RROH-sah","A pink sunset.","Un atardecer rosa."],
+["Purple","Morado","moh-RAH-doh","A purple flower.","Una flor morada."],
+["Orange","Anaranjado","ah-nah-rahn-HAH-doh","An orange butterfly.","Una mariposa anaranjada."],
+["Gray","Gris","GREES","A gray sky.","Un cielo gris."],
+["Gold","Dorado","doh-RAH-doh","A gold medal.","Una medalla dorada."],
+["Silver","Plateado","plah-teh-AH-doh","Silver jewelry.","Joyas plateadas."],
+["Big","Grande","GRAHN-deh","A big house.","Una casa grande."],
+["Small","Pequeño","peh-KEH-nyoh","A small dog.","Un perro pequeño."],
+["Tall","Alto","AHL-toh","A tall building.","Un edificio alto."],
+["Short","Bajo","BAH-hoh","A short person.","Una persona baja."],
+["Long","Largo","LAR-goh","A long road.","Un camino largo."],
+["Wide","Ancho","AHN-choh","A wide river.","Un río ancho."],
+["Narrow","Estrecho","ehs-TREH-choh","A narrow street.","Una calle estrecha."],
+["Heavy","Pesado","peh-SAH-doh","A heavy box.","Una caja pesada."],
+["Light","Ligero","lee-HEH-roh","A light backpack.","Una mochila ligera."],
+["Fast","Rápido","RRAH-pee-doh","A fast car.","Un carro rápido."],
+["Slow","Lento","LEHN-toh","A slow turtle.","Una tortuga lenta."],
+["New","Nuevo","NWEH-voh","A new phone.","Un teléfono nuevo."],
+["Old","Viejo","vee-EH-hoh","An old house.","Una casa vieja."],
+["Young","Joven","HOH-vehn","A young woman.","Una mujer joven."],
+["Hot","Caliente","kah-lee-EHN-teh","The coffee is hot.","El café está caliente."],
+["Cold","Frío","FREE-oh","Cold water.","Agua fría."],
+["Clean","Limpio","LEEM-pee-oh","A clean room.","Una habitación limpia."],
+["Dirty","Sucio","SOO-see-oh","Dirty clothes.","Ropa sucia."],
+["Beautiful","Hermoso","ehr-MOH-soh","A beautiful view.","Una vista hermosa."],
+["Ugly","Feo","FEH-oh","An ugly scar.","Una cicatriz fea."],
+["Strong","Fuerte","FWEHR-teh","A strong man.","Un hombre fuerte."],
+["Weak","Débil","DEH-beel","A weak signal.","Una señal débil."],
+["Hard","Duro","DOO-roh","A hard surface.","Una superficie dura."],
+["Soft","Suave","SWAH-veh","Soft fabric.","Tela suave."],
+["Full","Lleno","YEH-noh","The glass is full.","El vaso está lleno."],
+["Empty","Vacío","vah-SEE-oh","An empty room.","Una habitación vacía."],
+["Rich","Rico","RREE-koh","A rich dessert.","Un postre rico."],
+["Poor","Pobre","POH-breh","A poor neighborhood.","Un barrio pobre."],
+["Happy","Feliz","feh-LEES","A happy child.","Un niño feliz."],
+["Sad","Triste","TREES-teh","A sad song.","Una canción triste."],
+["Easy","Fácil","FAH-seel","An easy test.","Un examen fácil."],
+["Difficult","Difícil","dee-FEE-seel","A difficult problem.","Un problema difícil."],
+["Quiet","Tranquilo","trahn-KEE-loh","A quiet night.","Una noche tranquila."],
+["Loud","Ruidoso","rrwee-DOH-soh","Loud music.","Música ruidosa."],
+["Same","Mismo","MEES-moh","The same color.","El mismo color."],
+["Different","Diferente","dee-feh-REHN-teh","A different style.","Un estilo diferente."],
+["Important","Importante","eem-por-TAHN-teh","An important meeting.","Una reunión importante."]
+]},
+// 9. Travel & Transportation (60)
+{name:"Travel & Transportation",emoji:"✈️",words:[
+["Car","Carro","KAH-rroh","I drive my car to work.","Manejo mi carro al trabajo."],
+["Bus","Autobús","ow-toh-BOOS","Take the bus downtown.","Toma el autobús al centro."],
+["Train","Tren","TREHN","The train arrives at nine.","El tren llega a las nueve."],
+["Airplane","Avión","ah-vee-OHN","The airplane lands at noon.","El avión aterriza al mediodía."],
+["Bicycle","Bicicleta","bee-see-KLEH-tah","Ride a bicycle to school.","Anda en bicicleta a la escuela."],
+["Taxi","Taxi","TAHK-see","Call a taxi.","Llama un taxi."],
+["Boat","Barco","BAR-koh","A boat on the lake.","Un barco en el lago."],
+["Ship","Nave","NAH-veh","A cruise ship.","Un barco de crucero."],
+["Subway","Metro","MEH-troh","Take the subway.","Toma el metro."],
+["Airport","Aeropuerto","ah-eh-roh-PWEHR-toh","Arrive at the airport early.","Llega al aeropuerto temprano."],
+["Station","Estación","ehs-tah-see-OHN","The train station.","La estación de tren."],
+["Ticket","Boleto","boh-LEH-toh","Buy a ticket online.","Compra un boleto en línea."],
+["Passport","Pasaporte","pah-sah-POR-teh","Don't forget your passport.","No olvides tu pasaporte."],
+["Luggage","Equipaje","eh-kee-PAH-heh","Claim your luggage.","Reclama tu equipaje."],
+["Map","Mapa","MAH-pah","Check the map.","Revisa el mapa."],
+["Hotel","Hotel","oh-TEHL","Book a hotel room.","Reserva una habitación de hotel."],
+["Trip","Viaje","vee-AH-heh","A trip to Spain.","Un viaje a España."],
+["Vacation","Vacaciones","vah-kah-see-OH-nehs","Summer vacation.","Vacaciones de verano."],
+["Beach","Playa","PLAH-yah","The beach is beautiful.","La playa es hermosa."],
+["Mountain","Montaña","mohn-TAH-nyah","Climb the mountain.","Sube la montaña."],
+["Lake","Lago","LAH-goh","A calm lake.","Un lago tranquilo."],
+["River","Río","RREE-oh","The river flows south.","El río fluye hacia el sur."],
+["Island","Isla","EES-lah","A tropical island.","Una isla tropical."],
+["Bridge","Puente","PWEHN-teh","Cross the bridge.","Cruza el puente."],
+["Road","Camino","kah-MEE-noh","A long road ahead.","Un largo camino por delante."],
+["Street","Calle","KAH-yeh","The street is busy.","La calle está concurrida."],
+["Highway","Autopista","ow-toh-PEES-tah","Drive on the highway.","Conduce por la autopista."],
+["Traffic","Tráfico","TRAH-fee-koh","Heavy traffic today.","Mucho tráfico hoy."],
+["Gas station","Gasolinera","gah-soh-lee-NEH-rah","Stop at the gas station.","Para en la gasolinera."],
+["Parking","Estacionamiento","ehs-tah-see-oh-nah-mee-EHN-toh","Find parking nearby.","Busca estacionamiento cerca."],
+["North","Norte","NOR-teh","Drive north on the highway.","Conduce hacia el norte por la autopista."],
+["South","Sur","SOOR","The south is warmer.","El sur es más cálido."],
+["East","Este","EHS-teh","The sun rises in the east.","El sol sale por el este."],
+["West","Oeste","oh-EHS-teh","The sunset in the west.","El atardecer en el oeste."],
+["Left","Izquierda","ees-kee-EHR-dah","Turn left at the corner.","Gira a la izquierda en la esquina."],
+["Right","Derecha","deh-REH-chah","Turn right here.","Gira a la derecha aquí."],
+["Straight","Recto","RREHK-toh","Go straight ahead.","Sigue recto."],
+["Corner","Esquina","ehs-KEE-nah","The store is on the corner.","La tienda está en la esquina."],
+["Block","Cuadra","KWAH-drah","Two blocks away.","A dos cuadras."],
+["Border","Frontera","frohn-TEH-rah","The border crossing.","El cruce de frontera."],
+["Customs","Aduana","ah-DWAH-nah","Go through customs.","Pasa por la aduana."],
+["Departure","Salida","sah-LEE-dah","The departure gate.","La puerta de salida."],
+["Arrival","Llegada","yeh-GAH-dah","Time of arrival.","Hora de llegada."],
+["Delay","Retraso","rreh-TRAH-soh","A flight delay.","Un retraso de vuelo."],
+["Seat","Asiento","ah-see-EHN-toh","A window seat.","Un asiento de ventana."],
+["Driver","Conductor","kohn-dook-TOR","The bus driver.","El conductor del autobús."],
+["Speed","Velocidad","veh-loh-see-DAHD","Speed limit ahead.","Límite de velocidad adelante."],
+["Sign","Señal","seh-NYAHL","Follow the sign.","Sigue la señal."],
+["Tourist","Turista","too-REES-tah","A tourist attraction.","Una atracción turística."],
+["Guide","Guía","GEE-ah","A tour guide.","Un guía turístico."],
+["Reservation","Reservación","rreh-sehr-vah-see-OHN","Make a reservation.","Haz una reservación."],
+["Round trip","Ida y vuelta","EE-dah ee VWEHL-tah","A round trip ticket.","Un boleto de ida y vuelta."],
+["Motorcycle","Motocicleta","moh-toh-see-KLEH-tah","He rides a motorcycle.","Él monta una motocicleta."],
+["Truck","Camión","kah-mee-OHN","A delivery truck.","Un camión de reparto."],
+["Ambulance","Ambulancia","ahm-boo-LAHN-see-ah","Call an ambulance.","Llama una ambulancia."],
+["Helicopter","Helicóptero","eh-lee-KOHP-teh-roh","A rescue helicopter.","Un helicóptero de rescate."],
+["Port","Puerto","PWEHR-toh","The cruise port.","El puerto de cruceros."],
+["Flat tire","Llanta ponchada","YAHN-tah pohn-CHAH-dah","We have a flat tire.","Tenemos una llanta ponchada."],
+["Path","Sendero","sehn-DEH-roh","A hiking path.","Un sendero de caminata."],
+["Destination","Destino","dehs-TEE-noh","We reached our destination.","Llegamos a nuestro destino."]
+]},
+// 10. Work & Business (50)
+{name:"Work & Business",emoji:"💼",words:[
+["Work","Trabajo","trah-BAH-hoh","I go to work at eight.","Voy al trabajo a las ocho."],
+["Office","Oficina","oh-fee-SEE-nah","The office is downtown.","La oficina está en el centro."],
+["Meeting","Reunión","rreh-oo-nee-OHN","A meeting at three.","Una reunión a las tres."],
+["Company","Empresa","ehm-PREH-sah","A large company.","Una empresa grande."],
+["Salary","Salario","sah-LAH-ree-oh","A good salary.","Un buen salario."],
+["Employee","Empleado","ehm-pleh-AH-doh","A new employee.","Un empleado nuevo."],
+["Manager","Gerente","heh-REHN-teh","The store manager.","El gerente de la tienda."],
+["Business","Negocio","neh-GOH-see-oh","A family business.","Un negocio familiar."],
+["Client","Cliente","klee-EHN-teh","An important client.","Un cliente importante."],
+["Project","Proyecto","proh-YEHK-toh","A new project.","Un nuevo proyecto."],
+["Contract","Contrato","kohn-TRAH-toh","Sign the contract.","Firma el contrato."],
+["Interview","Entrevista","ehn-treh-VEES-tah","A job interview.","Una entrevista de trabajo."],
+["Resume","Currículum","koo-RREE-koo-loom","Send your resume.","Envía tu currículum."],
+["Schedule","Horario","oh-RAH-ree-oh","Check the schedule.","Revisa el horario."],
+["Deadline","Plazo","PLAH-soh","The deadline is Friday.","El plazo es el viernes."],
+["Report","Informe","een-FOR-meh","Write a report.","Escribe un informe."],
+["Presentation","Presentación","preh-sehn-tah-see-OHN","A sales presentation.","Una presentación de ventas."],
+["Email","Correo electrónico","koh-RREH-oh eh-lehk-TROH-nee-koh","Send an email.","Envía un correo electrónico."],
+["Letter","Carta","KAR-tah","A formal letter.","Una carta formal."],
+["Task","Tarea","tah-REH-ah","Complete the task.","Completa la tarea."],
+["Goal","Meta","MEH-tah","Reach your goal.","Alcanza tu meta."],
+["Success","Éxito","EHK-see-toh","The key to success.","La clave del éxito."],
+["Failure","Fracaso","frah-KAH-soh","Learn from failure.","Aprende del fracaso."],
+["Experience","Experiencia","ehks-peh-ree-EHN-see-ah","Work experience.","Experiencia laboral."],
+["Skill","Habilidad","ah-bee-lee-DAHD","A useful skill.","Una habilidad útil."],
+["Career","Carrera","kah-RREH-rah","A long career.","Una larga carrera."],
+["Promotion","Ascenso","ahs-SEHN-soh","She got a promotion.","Ella recibió un ascenso."],
+["Retirement","Jubilación","hoo-bee-lah-see-OHN","Happy retirement.","Feliz jubilación."],
+["Colleague","Colega","koh-LEH-gah","A helpful colleague.","Un colega servicial."],
+["Team","Equipo","eh-KEE-poh","A strong team.","Un equipo fuerte."],
+["Office supplies","Material de oficina","mah-teh-ree-AHL deh oh-fee-SEE-nah","Order office supplies.","Pide material de oficina."],
+["Customer","Cliente","klee-EHN-teh","The customer is right.","El cliente tiene la razón."],
+["Product","Producto","proh-DOOK-toh","A quality product.","Un producto de calidad."],
+["Service","Servicio","sehr-VEE-see-oh","Good customer service.","Buen servicio al cliente."],
+["Industry","Industria","een-DOOS-tree-ah","The food industry.","La industria alimentaria."],
+["Market","Mercado","mehr-KAH-doh","The stock market.","El mercado de valores."],
+["Profit","Ganancia","gah-NAHN-see-ah","A good profit this year.","Una buena ganancia este año."],
+["Loss","Pérdida","PEHR-dee-dah","A financial loss.","Una pérdida financiera."],
+["Investment","Inversión","een-vehr-see-OHN","A smart investment.","Una inversión inteligente."],
+["Trade","Comercio","koh-MEHR-see-oh","International trade.","Comercio internacional."],
+["Tax","Impuesto","eem-PWEHS-toh","Pay your taxes.","Paga tus impuestos."],
+["Budget","Presupuesto","preh-soo-PWEHS-toh","Stay within budget.","Mantente dentro del presupuesto."],
+["Partner","Socio","SOH-see-oh","A business partner.","Un socio de negocios."],
+["Intern","Pasante","pah-SAHN-teh","A summer intern.","Un pasante de verano."],
+["Training","Capacitación","kah-pah-see-tah-see-OHN","Training program.","Programa de capacitación."],
+["Negotiation","Negociación","neh-goh-see-ah-see-OHN","A tough negotiation.","Una negociación difícil."],
+["Agreement","Acuerdo","ah-KWEHR-doh","We have an agreement.","Tenemos un acuerdo."],
+["Proposal","Propuesta","proh-PWEHS-tah","A business proposal.","Una propuesta de negocios."],
+["Strategy","Estrategia","ehs-trah-TEH-hee-ah","A marketing strategy.","Una estrategia de mercadotecnia."],
+["Competition","Competencia","kohm-peh-TEHN-see-ah","Healthy competition.","Competencia sana."]
+]},
+// 11. Shopping & Money (40)
+{name:"Shopping & Money",emoji:"🛒",words:[
+["Money","Dinero","dee-NEH-roh","I need more money.","Necesito más dinero."],
+["Price","Precio","PREH-see-oh","What is the price?","¿Cuál es el precio?"],
+["Store","Tienda","tee-EHN-dah","A clothing store.","Una tienda de ropa."],
+["Market","Mercado","mehr-KAH-doh","The local market.","El mercado local."],
+["Sale","Oferta","oh-FEHR-tah","Items on sale.","Artículos en oferta."],
+["Discount","Descuento","dehs-KWEHN-toh","A ten percent discount.","Un diez por ciento de descuento."],
+["Cash","Efectivo","eh-fehk-TEE-voh","Pay in cash.","Paga en efectivo."],
+["Credit card","Tarjeta de crédito","tar-HEH-tah deh KREH-dee-toh","Pay with a credit card.","Paga con tarjeta de crédito."],
+["Receipt","Recibo","rreh-SEE-boh","Keep the receipt.","Guarda el recibo."],
+["Change","Cambio","KAHM-bee-oh","Here is your change.","Aquí está tu cambio."],
+["Cheap","Barato","bah-RAH-toh","A cheap option.","Una opción barata."],
+["Expensive","Caro","KAH-roh","That is too expensive.","Eso es demasiado caro."],
+["Free","Gratis","GRAH-tees","It is free today.","Hoy es gratis."],
+["Buy","Comprar","kohm-PRAR","I want to buy this.","Quiero comprar esto."],
+["Sell","Vender","vehn-DEHR","He wants to sell his car.","Él quiere vender su carro."],
+["Pay","Pagar","pah-GAR","Pay at the register.","Paga en la caja."],
+["Cost","Costo","KOHS-toh","The cost is low.","El costo es bajo."],
+["Spend","Gastar","gahs-TAR","Don't spend too much.","No gastes demasiado."],
+["Save","Ahorrar","ah-oh-RRAR","Save money for vacation.","Ahorra dinero para las vacaciones."],
+["Bank","Banco","BAHN-koh","Go to the bank.","Ve al banco."],
+["Account","Cuenta","KWEHN-tah","A bank account.","Una cuenta bancaria."],
+["Loan","Préstamo","PREHS-tah-moh","Apply for a loan.","Solicita un préstamo."],
+["Debt","Deuda","DEH-oo-dah","Pay off your debt.","Paga tu deuda."],
+["Dollar","Dólar","DOH-lar","Five dollars.","Cinco dólares."],
+["Euro","Euro","EH-oo-roh","Twenty euros.","Veinte euros."],
+["Peso","Peso","PEH-soh","One hundred pesos.","Cien pesos."],
+["Exchange","Cambio","KAHM-bee-oh","Currency exchange.","Casa de cambio."],
+["Bag","Bolsa","BOHL-sah","A paper bag.","Una bolsa de papel."],
+["Aisle","Pasillo","pah-SEE-yoh","Aisle number three.","Pasillo número tres."],
+["Cart","Carrito","kah-RREE-toh","Push the cart.","Empuja el carrito."],
+["Cashier","Cajero","kah-HEH-roh","Pay the cashier.","Paga al cajero."],
+["Coupon","Cupón","koo-POHN","Use a coupon.","Usa un cupón."],
+["Warranty","Garantía","gah-rahn-TEE-ah","A one-year warranty.","Una garantía de un año."],
+["Refund","Reembolso","rreh-ehm-BOHL-soh","Request a refund.","Solicita un reembolso."],
+["Brand","Marca","MAR-kah","A famous brand.","Una marca famosa."],
+["Gift card","Tarjeta de regalo","tar-HEH-tah deh rreh-GAH-loh","A fifty dollar gift card.","Una tarjeta de regalo de cincuenta dólares."],
+["Shopping mall","Centro comercial","SEHN-troh koh-mehr-see-AHL","The new shopping mall.","El nuevo centro comercial."],
+["Online","En línea","ehn LEE-neh-ah","Shop online.","Compra en línea."],
+["Order","Pedido","peh-DEE-doh","Place an order.","Haz un pedido."],
+["Delivery","Entrega","ehn-TREH-gah","Free delivery available.","Entrega gratuita disponible."]
+]},
+// 12. Weather & Nature (40)
+{name:"Weather & Nature",emoji:"🌤️",words:[
+["Sun","Sol","SOHL","The sun is bright.","El sol es brillante."],
+["Moon","Luna","LOO-nah","A full moon.","Luna llena."],
+["Star","Estrella","ehs-TREH-yah","A shooting star.","Una estrella fugaz."],
+["Rain","Lluvia","YOO-vee-ah","Rain is expected today.","Se espera lluvia hoy."],
+["Snow","Nieve","nee-EH-veh","Snow in December.","Nieve en diciembre."],
+["Wind","Viento","vee-EHN-toh","Strong wind today.","Viento fuerte hoy."],
+["Cloud","Nube","NOO-beh","A white cloud.","Una nube blanca."],
+["Storm","Tormenta","tor-MEHN-tah","A thunderstorm tonight.","Una tormenta esta noche."],
+["Sky","Cielo","see-EH-loh","A clear sky.","Un cielo despejado."],
+["Temperature","Temperatura","tehm-peh-rah-TOO-rah","High temperature today.","Temperatura alta hoy."],
+["Hot","Calor","kah-LOR","It is very hot.","Hace mucho calor."],
+["Cold","Frío","FREE-oh","It is cold outside.","Hace frío afuera."],
+["Tree","Árbol","AR-bohl","A tall tree.","Un árbol alto."],
+["Flower","Flor","FLOHR","A red flower.","Una flor roja."],
+["Plant","Planta","PLAHN-tah","Water the plant.","Riega la planta."],
+["Grass","Hierba","ee-EHR-bah","Green grass.","Hierba verde."],
+["Forest","Bosque","BOHS-keh","A dense forest.","Un bosque denso."],
+["Ocean","Océano","oh-SEH-ah-noh","The Pacific Ocean.","El Océano Pacífico."],
+["Sea","Mar","MAR","The calm sea.","El mar tranquilo."],
+["Sand","Arena","ah-REH-nah","Sand on the beach.","Arena en la playa."],
+["Rock","Roca","RROH-kah","A large rock.","Una roca grande."],
+["Earth","Tierra","tee-EH-rrah","Planet Earth.","El planeta Tierra."],
+["Fire","Fuego","FWEH-goh","Start a fire.","Enciende un fuego."],
+["Air","Aire","AH-ee-reh","Fresh air.","Aire fresco."],
+["Water","Agua","AH-gwah","Clean water.","Agua limpia."],
+["Ice","Hielo","ee-EH-loh","Ice on the road.","Hielo en el camino."],
+["Spring","Primavera","pree-mah-VEH-rah","Spring flowers bloom.","Las flores florecen en primavera."],
+["Summer","Verano","veh-RAH-noh","Summer vacation.","Vacaciones de verano."],
+["Autumn","Otoño","oh-TOH-nyoh","Autumn leaves fall.","Las hojas caen en otoño."],
+["Winter","Invierno","een-vee-EHR-noh","A cold winter.","Un invierno frío."],
+["Earthquake","Terremoto","teh-rreh-MOH-toh","A strong earthquake.","Un terremoto fuerte."],
+["Flood","Inundación","ee-noon-dah-see-OHN","A flood warning.","Una advertencia de inundación."],
+["Fog","Niebla","nee-EH-blah","Thick fog this morning.","Niebla espesa esta mañana."],
+["Rainbow","Arcoíris","ar-koh-EE-rees","A beautiful rainbow.","Un hermoso arcoíris."],
+["Lightning","Relámpago","rreh-LAHM-pah-goh","Lightning in the sky.","Relámpago en el cielo."],
+["Thunder","Trueno","TRWEH-noh","Loud thunder last night.","Trueno fuerte anoche."],
+["Desert","Desierto","deh-see-EHR-toh","The Sahara desert.","El desierto del Sahara."],
+["Hill","Colina","koh-LEE-nah","A green hill.","Una colina verde."],
+["Valley","Valle","VAH-yeh","A fertile valley.","Un valle fértil."],
+["Sunset","Atardecer","ah-tar-deh-SEHR","A stunning sunset.","Un atardecer impresionante."]
+]},
+// 13. Emotions & Feelings (40)
+{name:"Emotions & Feelings",emoji:"💛",words:[
+["Love","Amor","ah-MOR","Love conquers all.","El amor lo conquista todo."],
+["Hate","Odio","OH-dee-oh","I hate waiting.","Odio esperar."],
+["Fear","Miedo","mee-EH-doh","Fear of the dark.","Miedo a la oscuridad."],
+["Anger","Enojo","eh-NOH-hoh","Control your anger.","Controla tu enojo."],
+["Joy","Alegría","ah-leh-GREE-ah","Joy in simple things.","Alegría en las cosas simples."],
+["Surprise","Sorpresa","sor-PREH-sah","What a surprise!","¡Qué sorpresa!"],
+["Hope","Esperanza","ehs-peh-RAHN-sah","Never lose hope.","Nunca pierdas la esperanza."],
+["Trust","Confianza","kohn-fee-AHN-sah","Build trust slowly.","Construye confianza poco a poco."],
+["Proud","Orgulloso","or-goo-YOH-soh","I am proud of you.","Estoy orgulloso de ti."],
+["Ashamed","Avergonzado","ah-vehr-gohn-SAH-doh","He feels ashamed.","Él se siente avergonzado."],
+["Nervous","Nervioso","nehr-vee-OH-soh","I am nervous about the exam.","Estoy nervioso por el examen."],
+["Calm","Tranquilo","trahn-KEE-loh","Stay calm.","Mantente tranquilo."],
+["Excited","Emocionado","eh-moh-see-oh-NAH-doh","I am excited for the trip.","Estoy emocionado por el viaje."],
+["Bored","Aburrido","ah-boo-RREE-doh","I am bored at home.","Estoy aburrido en casa."],
+["Tired","Cansado","kahn-SAH-doh","I am very tired.","Estoy muy cansado."],
+["Lonely","Solo","SOH-loh","Feeling lonely tonight.","Me siento solo esta noche."],
+["Jealous","Celoso","seh-LOH-soh","Don't be jealous.","No seas celoso."],
+["Grateful","Agradecido","ah-grah-deh-SEE-doh","I am grateful for your help.","Estoy agradecido por tu ayuda."],
+["Worried","Preocupado","preh-oh-koo-PAH-doh","I am worried about him.","Estoy preocupado por él."],
+["Confused","Confundido","kohn-foon-DEE-doh","I am confused.","Estoy confundido."],
+["Disappointed","Decepcionado","deh-sehp-see-oh-NAH-doh","I am disappointed.","Estoy decepcionado."],
+["Satisfied","Satisfecho","sah-tees-FEH-choh","I am satisfied with the result.","Estoy satisfecho con el resultado."],
+["Curious","Curioso","koo-ree-OH-soh","The curious child asked many questions.","El niño curioso hizo muchas preguntas."],
+["Brave","Valiente","vah-lee-EHN-teh","Be brave.","Sé valiente."],
+["Shy","Tímido","TEE-mee-doh","She is shy with strangers.","Ella es tímida con extraños."],
+["Angry","Enojado","eh-noh-HAH-doh","She is angry.","Ella está enojada."],
+["Peaceful","Pacífico","pah-SEE-fee-koh","A peaceful morning.","Una mañana pacífica."],
+["Anxious","Ansioso","ahn-see-OH-soh","Feeling anxious before the test.","Sintiéndome ansioso antes del examen."],
+["Comfortable","Cómodo","KOH-moh-doh","I feel comfortable here.","Me siento cómodo aquí."],
+["Uncomfortable","Incómodo","een-KOH-moh-doh","An uncomfortable silence.","Un silencio incómodo."],
+["Friendly","Amigable","ah-mee-GAH-bleh","A friendly smile.","Una sonrisa amigable."],
+["Kind","Amable","ah-MAH-bleh","A kind gesture.","Un gesto amable."],
+["Generous","Generoso","heh-neh-ROH-soh","A generous donation.","Una donación generosa."],
+["Selfish","Egoísta","eh-goh-EES-tah","Don't be selfish.","No seas egoísta."],
+["Patient","Paciente","pah-see-EHN-teh","Be patient please.","Ten paciencia por favor."],
+["Frustrated","Frustrado","froos-TRAH-doh","I feel frustrated.","Me siento frustrado."],
+["Relieved","Aliviado","ah-lee-vee-AH-doh","I feel relieved now.","Me siento aliviado ahora."],
+["Scared","Asustado","ah-soos-TAH-doh","The child is scared.","El niño está asustado."],
+["Nostalgic","Nostálgico","nohs-TAHL-hee-koh","Feeling nostalgic.","Sintiéndome nostálgico."],
+["Passionate","Apasionado","ah-pah-see-oh-NAH-doh","A passionate speech.","Un discurso apasionado."]
+]},
+// 14. Actions / Common Verbs (100)
+{name:"Actions / Common Verbs",emoji:"🏃",words:[
+["To be","Ser / Estar","SEHR / ehs-TAR","I want to be happy.","Quiero ser feliz."],
+["To have","Tener","teh-NEHR","I have a dog.","Tengo un perro."],
+["To do / make","Hacer","ah-SEHR","I need to do this.","Necesito hacer esto."],
+["To go","Ir","EER","I go to school.","Voy a la escuela."],
+["To come","Venir","veh-NEER","Come here please.","Ven aquí por favor."],
+["To say","Decir","deh-SEER","What did you say?","¿Qué dijiste?"],
+["To eat","Comer","koh-MEHR","I eat lunch at noon.","Como almuerzo al mediodía."],
+["To drink","Beber","beh-BEHR","I drink water.","Bebo agua."],
+["To sleep","Dormir","dor-MEER","I sleep eight hours.","Duermo ocho horas."],
+["To wake up","Despertarse","dehs-pehr-TAR-seh","I wake up early.","Me despierto temprano."],
+["To walk","Caminar","kah-mee-NAR","I walk to the park.","Camino al parque."],
+["To run","Correr","koh-RREHR","She runs every morning.","Ella corre cada mañana."],
+["To talk","Hablar","ah-BLAR","We need to talk.","Necesitamos hablar."],
+["To listen","Escuchar","ehs-koo-CHAR","Listen to the music.","Escucha la música."],
+["To read","Leer","leh-EHR","I read every night.","Leo cada noche."],
+["To write","Escribir","ehs-kree-BEER","Write your name.","Escribe tu nombre."],
+["To think","Pensar","pehn-SAR","I think it's true.","Pienso que es verdad."],
+["To know","Saber / Conocer","sah-BEHR / koh-noh-SEHR","I know the answer.","Sé la respuesta."],
+["To want","Querer","keh-REHR","I want to learn.","Quiero aprender."],
+["To need","Necesitar","neh-seh-see-TAR","I need help.","Necesito ayuda."],
+["To like","Gustar","goos-TAR","I like music.","Me gusta la música."],
+["To love","Amar","ah-MAR","I love my family.","Amo a mi familia."],
+["To see","Ver","VEHR","I see the mountain.","Veo la montaña."],
+["To look","Mirar","mee-RAR","Look at the stars.","Mira las estrellas."],
+["To find","Encontrar","ehn-kohn-TRAR","I can't find my keys.","No puedo encontrar mis llaves."],
+["To give","Dar","DAR","Give me a chance.","Dame una oportunidad."],
+["To take","Tomar","toh-MAR","Take a seat.","Toma asiento."],
+["To leave","Salir","sah-LEER","I leave at five.","Salgo a las cinco."],
+["To return","Regresar","rreh-greh-SAR","I return next week.","Regreso la próxima semana."],
+["To open","Abrir","ah-BREER","Open the door.","Abre la puerta."],
+["To close","Cerrar","seh-RRAR","Close the window.","Cierra la ventana."],
+["To put","Poner","poh-NEHR","Put it on the table.","Ponlo en la mesa."],
+["To bring","Traer","trah-EHR","Bring me the book.","Tráeme el libro."],
+["To carry","Llevar","yeh-VAR","I carry my bag.","Llevo mi bolsa."],
+["To sit","Sentarse","sehn-TAR-seh","Please sit down.","Por favor, siéntate."],
+["To stand","Pararse","pah-RAR-seh","Stand up straight.","Párate derecho."],
+["To wait","Esperar","ehs-peh-RAR","Wait for me.","Espérame."],
+["To ask","Preguntar","preh-goon-TAR","Ask a question.","Haz una pregunta."],
+["To answer","Contestar","kohn-tehs-TAR","Answer the phone.","Contesta el teléfono."],
+["To help","Ayudar","ah-yoo-DAR","Can you help me?","¿Puedes ayudarme?"],
+["To learn","Aprender","ah-prehn-DEHR","I want to learn Spanish.","Quiero aprender español."],
+["To teach","Enseñar","ehn-seh-NYAR","She teaches math.","Ella enseña matemáticas."],
+["To study","Estudiar","ehs-too-dee-AR","Study for the exam.","Estudia para el examen."],
+["To work","Trabajar","trah-bah-HAR","He works hard.","Él trabaja mucho."],
+["To play","Jugar","hoo-GAR","The kids play outside.","Los niños juegan afuera."],
+["To sing","Cantar","kahn-TAR","She sings beautifully.","Ella canta hermosamente."],
+["To dance","Bailar","bah-ee-LAR","They dance salsa.","Ellos bailan salsa."],
+["To swim","Nadar","nah-DAR","I swim on Sundays.","Nado los domingos."],
+["To drive","Conducir","kohn-doo-SEER","He drives carefully.","Él conduce con cuidado."],
+["To fly","Volar","voh-LAR","Birds fly south.","Los pájaros vuelan al sur."],
+["To buy","Comprar","kohm-PRAR","Buy some bread.","Compra pan."],
+["To sell","Vender","vehn-DEHR","Sell the old car.","Vende el carro viejo."],
+["To pay","Pagar","pah-GAR","Pay the bill.","Paga la cuenta."],
+["To cook","Cocinar","koh-see-NAR","I cook dinner daily.","Cocino la cena diariamente."],
+["To wash","Lavar","lah-VAR","Wash the dishes.","Lava los platos."],
+["To clean","Limpiar","leem-pee-AR","Clean the house.","Limpia la casa."],
+["To live","Vivir","vee-VEER","I live in the city.","Vivo en la ciudad."],
+["To die","Morir","moh-REER","The plant will die without water.","La planta morirá sin agua."],
+["To try","Intentar","een-tehn-TAR","Try again.","Intenta otra vez."],
+["To change","Cambiar","kahm-bee-AR","Change your clothes.","Cámbiate de ropa."],
+["To start","Empezar","ehm-peh-SAR","Start the project.","Empieza el proyecto."],
+["To finish","Terminar","tehr-mee-NAR","Finish your homework.","Termina tu tarea."],
+["To stop","Parar","pah-RAR","Stop the car.","Para el carro."],
+["To continue","Continuar","kohn-tee-noo-AR","Continue reading.","Continúa leyendo."],
+["To move","Mover","moh-VEHR","Move the table.","Mueve la mesa."],
+["To send","Enviar","ehn-vee-AR","Send the letter.","Envía la carta."],
+["To receive","Recibir","rreh-see-BEER","I received a gift.","Recibí un regalo."],
+["To remember","Recordar","rreh-kor-DAR","I remember that day.","Recuerdo ese día."],
+["To forget","Olvidar","ohl-vee-DAR","Don't forget to call.","No olvides llamar."],
+["To believe","Creer","kreh-EHR","I believe in you.","Creo en ti."],
+["To understand","Entender","ehn-tehn-DEHR","I understand now.","Ahora entiendo."],
+["To feel","Sentir","sehn-TEER","I feel happy.","Me siento feliz."],
+["To fall","Caer","kah-EHR","Don't fall down.","No te caigas."],
+["To break","Romper","rrom-PEHR","Don't break the glass.","No rompas el vaso."],
+["To fix","Arreglar","ah-rreh-GLAR","Fix the computer.","Arregla la computadora."],
+["To use","Usar","oo-SAR","Use this tool.","Usa esta herramienta."],
+["To show","Mostrar","mohs-TRAR","Show me the way.","Muéstrame el camino."],
+["To explain","Explicar","ehks-plee-KAR","Explain the problem.","Explica el problema."],
+["To choose","Elegir","eh-leh-HEER","Choose one option.","Elige una opción."],
+["To count","Contar","kohn-TAR","Count the money.","Cuenta el dinero."],
+["To win","Ganar","gah-NAR","We will win the game.","Ganaremos el juego."],
+["To lose","Perder","pehr-DEHR","Don't lose your keys.","No pierdas tus llaves."],
+["To grow","Crecer","kreh-SEHR","Plants grow fast.","Las plantas crecen rápido."],
+["To cut","Cortar","kor-TAR","Cut the paper.","Corta el papel."],
+["To throw","Lanzar","lahn-SAR","Throw the ball.","Lanza la pelota."],
+["To catch","Atrapar","ah-trah-PAR","Catch the ball.","Atrapa la pelota."],
+["To pull","Jalar","hah-LAR","Pull the rope.","Jala la cuerda."],
+["To push","Empujar","ehm-poo-HAR","Push the door.","Empuja la puerta."],
+["To turn","Girar","hee-RAR","Turn right here.","Gira a la derecha aquí."],
+["To follow","Seguir","seh-GEER","Follow the leader.","Sigue al líder."],
+["To share","Compartir","kohm-par-TEER","Share your ideas.","Comparte tus ideas."],
+["To smile","Sonreír","sohn-rreh-EER","She always smiles.","Ella siempre sonríe."],
+["To cry","Llorar","yoh-RAR","The baby cries at night.","El bebé llora de noche."],
+["To laugh","Reír","rreh-EER","We laugh together.","Nos reímos juntos."],
+["To dream","Soñar","soh-NYAR","I dream of traveling.","Sueño con viajar."],
+["To promise","Prometer","proh-meh-TEHR","I promise to help.","Prometo ayudar."],
+["To accept","Aceptar","ah-sehp-TAR","Accept the invitation.","Acepta la invitación."],
+["To refuse","Rechazar","rreh-chah-SAR","She refused the offer.","Ella rechazó la oferta."],
+["To travel","Viajar","vee-ah-HAR","I love to travel.","Me encanta viajar."],
+["To invite","Invitar","een-vee-TAR","I invite you to dinner.","Te invito a cenar."]
+]},
+// 15. Questions & Connectors (40)
+{name:"Questions & Connectors",emoji:"❓",words:[
+["What?","¿Qué?","KEH","What is this?","¿Qué es esto?"],
+["Who?","¿Quién?","kee-EHN","Who is coming?","¿Quién viene?"],
+["Where?","¿Dónde?","DOHN-deh","Where is the bathroom?","¿Dónde está el baño?"],
+["When?","¿Cuándo?","KWAHN-doh","When does it start?","¿Cuándo empieza?"],
+["Why?","¿Por qué?","por KEH","Why are you late?","¿Por qué llegas tarde?"],
+["How?","¿Cómo?","KOH-moh","How do you say this?","¿Cómo se dice esto?"],
+["How much?","¿Cuánto?","KWAHN-toh","How much does it cost?","¿Cuánto cuesta?"],
+["How many?","¿Cuántos?","KWAHN-tohs","How many people came?","¿Cuántas personas vinieron?"],
+["Which?","¿Cuál?","KWAHL","Which one do you want?","¿Cuál quieres?"],
+["And","Y","EE","You and I.","Tú y yo."],
+["Or","O","OH","This or that.","Esto o eso."],
+["But","Pero","PEH-roh","I want to go but I can't.","Quiero ir pero no puedo."],
+["Because","Porque","POR-keh","Because it is important.","Porque es importante."],
+["If","Si","SEE","If it rains, stay home.","Si llueve, quédate en casa."],
+["Then","Entonces","ehn-TOHN-sehs","Then we can go.","Entonces podemos ir."],
+["Also","También","tahm-bee-EHN","I also want coffee.","Yo también quiero café."],
+["So","Así que","ah-SEE keh","So we agree.","Así que estamos de acuerdo."],
+["Still","Todavía","toh-dah-VEE-ah","She is still working.","Ella todavía está trabajando."],
+["Already","Ya","YAH","I already finished.","Ya terminé."],
+["Yet","Aún","ah-OON","Not yet.","Aún no."],
+["Although","Aunque","ah-OON-keh","Although it rained, we went.","Aunque llovió, fuimos."],
+["However","Sin embargo","seen ehm-BAR-goh","However, it's too late.","Sin embargo, es muy tarde."],
+["Therefore","Por lo tanto","por loh TAHN-toh","Therefore, we decided.","Por lo tanto, decidimos."],
+["Perhaps","Quizás","kee-SAHS","Perhaps tomorrow.","Quizás mañana."],
+["Almost","Casi","KAH-see","Almost done.","Casi terminado."],
+["Only","Solo","SOH-loh","Only one left.","Solo queda uno."],
+["Even","Incluso","een-KLOO-soh","Even I can do it.","Incluso yo puedo hacerlo."],
+["Neither","Tampoco","tahm-POH-koh","Neither do I.","Yo tampoco."],
+["Both","Ambos","AHM-bohs","Both are good.","Ambos son buenos."],
+["Each","Cada","KAH-dah","Each student passed.","Cada estudiante aprobó."],
+["Every","Todos","TOH-dohs","Every day matters.","Todos los días importan."],
+["Some","Algunos","ahl-GOO-nohs","Some people agree.","Algunas personas están de acuerdo."],
+["Many","Muchos","MOO-chohs","Many friends came.","Vinieron muchos amigos."],
+["Few","Pocos","POH-kohs","Few people know.","Pocas personas saben."],
+["More","Más","MAHS","I want more time.","Quiero más tiempo."],
+["Less","Menos","MEH-nohs","Less is more.","Menos es más."],
+["Too","Demasiado","deh-mah-see-AH-doh","Too many options.","Demasiadas opciones."],
+["Enough","Suficiente","soo-fee-see-EHN-teh","That is enough.","Eso es suficiente."],
+["About","Sobre","SOH-breh","A book about history.","Un libro sobre historia."],
+["Between","Entre","EHN-treh","Between you and me.","Entre tú y yo."]
+]},
+// 16. City & Places (50)
+{name:"City & Places",emoji:"🏙️",words:[
+["City","Ciudad","see-oo-DAHD","A big city.","Una ciudad grande."],
+["Town","Pueblo","PWEH-bloh","A small town.","Un pueblo pequeño."],
+["Country","País","pah-EES","A beautiful country.","Un país hermoso."],
+["Park","Parque","PAR-keh","Play in the park.","Juega en el parque."],
+["School","Escuela","ehs-KWEH-lah","Go to school.","Ve a la escuela."],
+["University","Universidad","oo-nee-vehr-see-DAHD","Study at the university.","Estudia en la universidad."],
+["Church","Iglesia","ee-GLEH-see-ah","A beautiful church.","Una iglesia hermosa."],
+["Hospital","Hospital","ohs-pee-TAHL","The nearest hospital.","El hospital más cercano."],
+["Library","Biblioteca","bee-blee-oh-TEH-kah","Borrow a book from the library.","Pide un libro en la biblioteca."],
+["Museum","Museo","moo-SEH-oh","Visit the museum.","Visita el museo."],
+["Theater","Teatro","teh-AH-troh","A show at the theater.","Una función en el teatro."],
+["Cinema","Cine","SEE-neh","Let's go to the cinema.","Vamos al cine."],
+["Bank","Banco","BAHN-koh","The bank closes at five.","El banco cierra a las cinco."],
+["Post office","Correo","koh-RREH-oh","Mail it at the post office.","Envíalo en el correo."],
+["Police station","Comisaría","koh-mee-sah-REE-ah","Go to the police station.","Ve a la comisaría."],
+["Fire station","Estación de bomberos","ehs-tah-see-OHN deh bohm-BEH-rohs","The fire station is nearby.","La estación de bomberos está cerca."],
+["Supermarket","Supermercado","soo-pehr-mehr-KAH-doh","Shop at the supermarket.","Compra en el supermercado."],
+["Pharmacy","Farmacia","far-MAH-see-ah","The pharmacy is open.","La farmacia está abierta."],
+["Bakery","Panadería","pah-nah-deh-REE-ah","Fresh bread at the bakery.","Pan fresco en la panadería."],
+["Airport","Aeropuerto","ah-eh-roh-PWEHR-toh","Drive to the airport.","Conduce al aeropuerto."],
+["Stadium","Estadio","ehs-TAH-dee-oh","The football stadium.","El estadio de fútbol."],
+["Square","Plaza","PLAH-sah","Meet at the main square.","Nos vemos en la plaza principal."],
+["Fountain","Fuente","FWEHN-teh","A water fountain.","Una fuente de agua."],
+["Monument","Monumento","moh-noo-MEHN-toh","A historic monument.","Un monumento histórico."],
+["Statue","Estatua","ehs-TAH-twah","A bronze statue.","Una estatua de bronce."],
+["Building","Edificio","eh-dee-FEE-see-oh","A tall building.","Un edificio alto."],
+["Apartment","Apartamento","ah-par-tah-MEHN-toh","A studio apartment.","Un apartamento estudio."],
+["Floor/Story","Piso","PEE-soh","The third floor.","El tercer piso."],
+["Elevator","Ascensor","ah-sehn-SOR","Take the elevator.","Toma el ascensor."],
+["Pool","Piscina","pees-SEE-nah","Swim in the pool.","Nada en la piscina."],
+["Gym","Gimnasio","heem-NAH-see-oh","Exercise at the gym.","Ejercítate en el gimnasio."],
+["Zoo","Zoológico","soh-oh-LOH-hee-koh","Visit the zoo.","Visita el zoológico."],
+["Cemetery","Cementerio","seh-mehn-TEH-ree-oh","A quiet cemetery.","Un cementerio tranquilo."],
+["Jail","Cárcel","KAR-sehl","He is in jail.","Él está en la cárcel."],
+["Embassy","Embajada","ehm-bah-HAH-dah","Visit the embassy.","Visita la embajada."],
+["Neighborhood","Barrio","BAH-rree-oh","A safe neighborhood.","Un barrio seguro."],
+["Sidewalk","Acera","ah-SEH-rah","Walk on the sidewalk.","Camina por la acera."],
+["Crosswalk","Cruce peatonal","KROO-seh peh-ah-toh-NAHL","Cross at the crosswalk.","Cruza en el cruce peatonal."],
+["Traffic light","Semáforo","seh-MAH-foh-roh","Stop at the traffic light.","Para en el semáforo."],
+["Subway station","Estación de metro","ehs-tah-see-OHN deh MEH-troh","The subway station is close.","La estación de metro está cerca."],
+["Gas station","Gasolinera","gah-soh-lee-NEH-rah","Fill up at the gas station.","Llena el tanque en la gasolinera."],
+["Bar","Bar","BAR","Meet at the bar.","Nos vemos en el bar."],
+["Hotel","Hotel","oh-TEHL","A five-star hotel.","Un hotel de cinco estrellas."],
+["Castle","Castillo","kahs-TEE-yoh","An ancient castle.","Un castillo antiguo."],
+["Palace","Palacio","pah-LAH-see-oh","The royal palace.","El palacio real."],
+["Temple","Templo","TEHM-ploh","An old temple.","Un templo antiguo."],
+["Market","Mercado","mehr-KAH-doh","The farmer's market.","El mercado de agricultores."],
+["Café","Cafetería","kah-feh-teh-REE-ah","Coffee at the café.","Café en la cafetería."],
+["Garden","Jardín","har-DEEN","The botanical garden.","El jardín botánico."],
+["Downtown","Centro","SEHN-troh","Shop downtown.","Compra en el centro."]
+]},
+// 17. Technology & Communication (40)
+{name:"Technology & Communication",emoji:"📱",words:[
+["Phone","Teléfono","teh-LEH-foh-noh","Answer the phone.","Contesta el teléfono."],
+["Computer","Computadora","kohm-poo-tah-DOH-rah","Turn on the computer.","Enciende la computadora."],
+["Internet","Internet","een-tehr-NEHT","Connect to the Internet.","Conéctate al Internet."],
+["Screen","Pantalla","pahn-TAH-yah","A big screen.","Una pantalla grande."],
+["Keyboard","Teclado","teh-KLAH-doh","Type on the keyboard.","Escribe en el teclado."],
+["Mouse","Ratón","rrah-TOHN","Click the mouse.","Haz clic con el ratón."],
+["Password","Contraseña","kohn-trah-SEH-nyah","Enter your password.","Ingresa tu contraseña."],
+["Message","Mensaje","mehn-SAH-heh","Send a message.","Envía un mensaje."],
+["Call","Llamada","yah-MAH-dah","Make a call.","Haz una llamada."],
+["Camera","Cámara","KAH-mah-rah","A digital camera.","Una cámara digital."],
+["Photo","Foto","FOH-toh","Take a photo.","Toma una foto."],
+["Video","Video","VEE-deh-oh","Watch a video.","Mira un video."],
+["Website","Sitio web","SEE-tee-oh WEHB","Visit our website.","Visita nuestro sitio web."],
+["App","Aplicación","ah-plee-kah-see-OHN","Download the app.","Descarga la aplicación."],
+["Wi-Fi","Wi-Fi","WAH-ee FAH-ee","Connect to the Wi-Fi.","Conéctate al Wi-Fi."],
+["Battery","Batería","bah-teh-REE-ah","Low battery.","Batería baja."],
+["Charger","Cargador","kar-gah-DOR","Bring the charger.","Trae el cargador."],
+["Printer","Impresora","eem-preh-SOH-rah","Print on the printer.","Imprime en la impresora."],
+["File","Archivo","ar-CHEE-voh","Save the file.","Guarda el archivo."],
+["Folder","Carpeta","kar-PEH-tah","Create a new folder.","Crea una nueva carpeta."],
+["Download","Descargar","dehs-kar-GAR","Download the document.","Descarga el documento."],
+["Upload","Subir","soo-BEER","Upload the photo.","Sube la foto."],
+["Search","Búsqueda","BOOS-keh-dah","Search for information.","Busca información."],
+["Network","Red","RREHD","A strong network.","Una red fuerte."],
+["Software","Software","SOFT-wehr","Update the software.","Actualiza el software."],
+["Program","Programa","proh-GRAH-mah","Run the program.","Ejecuta el programa."],
+["Data","Datos","DAH-tohs","Back up your data.","Haz respaldo de tus datos."],
+["Email","Correo","koh-RREH-oh","Check your email.","Revisa tu correo."],
+["Text message","Mensaje de texto","mehn-SAH-heh deh TEHKS-toh","Send a text message.","Envía un mensaje de texto."],
+["Social media","Redes sociales","RREH-dehs soh-see-AH-lehs","Post on social media.","Publica en redes sociales."],
+["News","Noticias","noh-TEE-see-ahs","Read the news.","Lee las noticias."],
+["Television","Televisión","teh-leh-vee-see-OHN","Watch television.","Mira la televisión."],
+["Radio","Radio","RRAH-dee-oh","Listen to the radio.","Escucha la radio."],
+["Newspaper","Periódico","peh-ree-OH-dee-koh","Read the newspaper.","Lee el periódico."],
+["Language","Idioma","ee-dee-OH-mah","Learn a new language.","Aprende un nuevo idioma."],
+["Word","Palabra","pah-LAH-brah","Look up the word.","Busca la palabra."],
+["Sentence","Oración","oh-rah-see-OHN","Write a complete sentence.","Escribe una oración completa."],
+["Conversation","Conversación","kohn-vehr-sah-see-OHN","A nice conversation.","Una buena conversación."],
+["Speaker","Altavoz","ahl-tah-VOHS","Turn up the speaker.","Sube el altavoz."],
+["Headphones","Audífonos","ow-DEE-foh-nohs","Put on your headphones.","Ponte los audífonos."]
+]},
+// 18. Education & Learning (30)
+{name:"Education & Learning",emoji:"📚",words:[
+["School","Escuela","ehs-KWEH-lah","I go to school.","Voy a la escuela."],
+["Class","Clase","KLAH-seh","Spanish class is fun.","La clase de español es divertida."],
+["Homework","Tarea","tah-REH-ah","Do your homework.","Haz tu tarea."],
+["Exam","Examen","ehk-SAH-mehn","Study for the exam.","Estudia para el examen."],
+["Grade","Calificación","kah-lee-fee-kah-see-OHN","A good grade.","Una buena calificación."],
+["Lesson","Lección","lehk-see-OHN","Today's lesson is math.","La lección de hoy es matemáticas."],
+["Subject","Materia","mah-TEH-ree-ah","My favorite subject.","Mi materia favorita."],
+["Math","Matemáticas","mah-teh-MAH-tee-kahs","Math is difficult.","Las matemáticas son difíciles."],
+["Science","Ciencia","see-EHN-see-ah","Science experiments.","Experimentos de ciencia."],
+["History","Historia","ees-TOH-ree-ah","History of Spain.","Historia de España."],
+["Art","Arte","AR-teh","An art exhibit.","Una exposición de arte."],
+["Music","Música","MOO-see-kah","I study music.","Estudio música."],
+["Dictionary","Diccionario","deek-see-oh-NAH-ree-oh","Look it up in the dictionary.","Búscalo en el diccionario."],
+["Notebook","Cuaderno","kwah-DEHR-noh","Write in your notebook.","Escribe en tu cuaderno."],
+["Pencil","Lápiz","LAH-pees","Sharpen your pencil.","Afila tu lápiz."],
+["Eraser","Borrador","boh-rrah-DOR","Use the eraser.","Usa el borrador."],
+["Ruler","Regla","RREH-glah","Draw with a ruler.","Dibuja con una regla."],
+["Blackboard","Pizarra","pee-SAH-rrah","Write on the blackboard.","Escribe en la pizarra."],
+["Degree","Título","TEE-too-loh","A college degree.","Un título universitario."],
+["Knowledge","Conocimiento","koh-noh-see-mee-EHN-toh","Knowledge is power.","El conocimiento es poder."],
+["Question","Pregunta","preh-GOON-tah","Ask a question.","Haz una pregunta."],
+["Answer","Respuesta","rrehs-PWEHS-tah","The correct answer.","La respuesta correcta."],
+["Practice","Práctica","PRAHK-tee-kah","Practice makes perfect.","La práctica hace al maestro."],
+["Mistake","Error","eh-RROR","Learn from mistakes.","Aprende de los errores."],
+["Certificate","Certificado","sehr-tee-fee-KAH-doh","A language certificate.","Un certificado de idiomas."],
+["Scholarship","Beca","BEH-kah","Apply for a scholarship.","Solicita una beca."],
+["Research","Investigación","een-vehs-tee-gah-see-OHN","Scientific research.","Investigación científica."],
+["Laboratory","Laboratorio","lah-boh-rah-TOH-ree-oh","Work in the laboratory.","Trabaja en el laboratorio."],
+["Lecture","Conferencia","kohn-feh-REHN-see-ah","A lecture at the university.","Una conferencia en la universidad."],
+["Diploma","Diploma","dee-PLOH-mah","He received his diploma.","Él recibió su diploma."]
+]},
+// 19. Sports & Entertainment (30)
+{name:"Sports & Entertainment",emoji:"⚽",words:[
+["Sport","Deporte","deh-POR-teh","My favorite sport.","Mi deporte favorito."],
+["Soccer","Fútbol","FOOT-bohl","Play soccer on Saturday.","Juega fútbol el sábado."],
+["Basketball","Baloncesto","bah-lohn-SEHS-toh","A basketball game.","Un partido de baloncesto."],
+["Baseball","Béisbol","BAYS-bohl","Watch a baseball game.","Mira un partido de béisbol."],
+["Tennis","Tenis","TEH-nees","Play tennis at the club.","Juega tenis en el club."],
+["Swimming","Natación","nah-tah-see-OHN","Swimming is great exercise.","La natación es gran ejercicio."],
+["Running","Carrera","kah-RREH-rah","A morning run.","Una carrera matutina."],
+["Game","Juego","HWEH-goh","Win the game.","Gana el juego."],
+["Player","Jugador","hoo-gah-DOR","A talented player.","Un jugador talentoso."],
+["Coach","Entrenador","ehn-treh-nah-DOR","The team's coach.","El entrenador del equipo."],
+["Ball","Pelota","peh-LOH-tah","Throw the ball.","Lanza la pelota."],
+["Goal","Gol","GOHL","Score a goal.","Anota un gol."],
+["Race","Carrera","kah-RREH-rah","A car race.","Una carrera de carros."],
+["Champion","Campeón","kahm-peh-OHN","The world champion.","El campeón del mundo."],
+["Prize","Premio","PREH-mee-oh","Win a prize.","Gana un premio."],
+["Movie","Película","peh-LEE-koo-lah","A great movie.","Una gran película."],
+["Song","Canción","kahn-see-OHN","My favorite song.","Mi canción favorita."],
+["Book","Libro","LEE-broh","A good book.","Un buen libro."],
+["Concert","Concierto","kohn-see-EHR-toh","Go to a concert.","Ve a un concierto."],
+["Party","Fiesta","fee-EHS-tah","A birthday party.","Una fiesta de cumpleaños."],
+["Dance","Baile","BAH-ee-leh","A traditional dance.","Un baile tradicional."],
+["Drawing","Dibujo","dee-BOO-hoh","A pencil drawing.","Un dibujo a lápiz."],
+["Painting","Pintura","peen-TOO-rah","A beautiful painting.","Una pintura hermosa."],
+["Hobby","Pasatiempo","pah-sah-tee-EHM-poh","My favorite hobby.","Mi pasatiempo favorito."],
+["Guitar","Guitarra","gee-TAH-rrah","Play the guitar.","Toca la guitarra."],
+["Piano","Piano","pee-AH-noh","Practice the piano.","Practica el piano."],
+["Gym","Gimnasio","heem-NAH-see-oh","Go to the gym.","Ve al gimnasio."],
+["Camping","Campamento","kahm-pah-MEHN-toh","Go camping this weekend.","Ve de campamento este fin de semana."],
+["Fishing","Pesca","PEHS-kah","Go fishing at the lake.","Ve a pescar al lago."],
+["Fan","Aficionado","ah-fee-see-oh-NAH-doh","A soccer fan.","Un aficionado al fútbol."]
+]},
+// 20. Common Phrases & Idioms (100)
+{name:"Common Phrases & Idioms",emoji:"💬",words:[
+["How are you?","¿Cómo estás?","KOH-moh ehs-TAHS","How are you doing today?","¿Cómo estás hoy?"],
+["I don't know","No sé","noh SEH","I don't know the answer.","No sé la respuesta."],
+["I don't understand","No entiendo","noh ehn-tee-EHN-doh","I don't understand this word.","No entiendo esta palabra."],
+["Can you help me?","¿Puede ayudarme?","PWEH-deh ah-yoo-DAR-meh","Can you help me find the street?","¿Puede ayudarme a encontrar la calle?"],
+["How do you say...?","¿Cómo se dice...?","KOH-moh seh DEE-seh","How do you say 'book' in Spanish?","¿Cómo se dice 'book' en español?"],
+["I'm sorry","Lo siento","loh see-EHN-toh","I'm sorry for the delay.","Lo siento por el retraso."],
+["Excuse me (permission)","Con permiso","kohn pehr-MEE-soh","Excuse me, may I pass?","Con permiso, ¿puedo pasar?"],
+["It doesn't matter","No importa","noh eem-POR-tah","It doesn't matter, don't worry.","No importa, no te preocupes."],
+["Of course","Por supuesto","por soo-PWEHS-toh","Of course you can come.","Por supuesto que puedes venir."],
+["I agree","Estoy de acuerdo","ehs-TOY deh ah-KWEHR-doh","I agree with you.","Estoy de acuerdo contigo."],
+["What time is it?","¿Qué hora es?","keh OH-rah EHS","What time is the meeting?","¿Qué hora es la reunión?"],
+["I'm hungry","Tengo hambre","TEHN-goh AHM-breh","I'm hungry, let's eat.","Tengo hambre, vamos a comer."],
+["I'm thirsty","Tengo sed","TEHN-goh SEHD","I'm thirsty for water.","Tengo sed de agua."],
+["I'm tired","Estoy cansado","ehs-TOY kahn-SAH-doh","I'm tired from work.","Estoy cansado del trabajo."],
+["I'm lost","Estoy perdido","ehs-TOY pehr-DEE-doh","I'm lost, can you help?","Estoy perdido, ¿puede ayudarme?"],
+["Where is...?","¿Dónde está...?","DOHN-deh ehs-TAH","Where is the bathroom?","¿Dónde está el baño?"],
+["How much does it cost?","¿Cuánto cuesta?","KWAHN-toh KWEHS-tah","How much does this shirt cost?","¿Cuánto cuesta esta camisa?"],
+["I would like...","Me gustaría...","meh goos-tah-REE-ah","I would like a coffee.","Me gustaría un café."],
+["Do you speak English?","¿Habla inglés?","AH-blah een-GLEHS","Do you speak English, sir?","¿Habla inglés, señor?"],
+["I speak a little Spanish","Hablo un poco de español","AH-bloh oon POH-koh deh ehs-pah-NYOL","I speak a little Spanish.","Hablo un poco de español."],
+["What does this mean?","¿Qué significa esto?","keh seeg-NEE-fee-kah EHS-toh","What does this word mean?","¿Qué significa esta palabra?"],
+["Can you repeat that?","¿Puede repetir?","PWEH-deh rreh-peh-TEER","Can you repeat that slowly?","¿Puede repetir más despacio?"],
+["Speak more slowly","Hable más despacio","AH-bleh mahs dehs-PAH-see-oh","Speak more slowly, please.","Hable más despacio, por favor."],
+["I need...","Necesito...","neh-seh-SEE-toh","I need a doctor.","Necesito un doctor."],
+["Let's go","Vamos","VAH-mohs","Let's go to the park.","Vamos al parque."],
+["Wait a moment","Espera un momento","ehs-PEH-rah oon moh-MEHN-toh","Wait a moment, please.","Espera un momento, por favor."],
+["No problem","No hay problema","noh AH-ee proh-BLEH-mah","No problem at all.","No hay problema."],
+["Congratulations","Felicidades","feh-lee-see-DAH-dehs","Congratulations on the job!","¡Felicidades por el trabajo!"],
+["Happy birthday","Feliz cumpleaños","feh-LEES koom-pleh-AH-nyohs","Happy birthday to you!","¡Feliz cumpleaños!"],
+["Merry Christmas","Feliz Navidad","feh-LEES nah-vee-DAHD","Merry Christmas to all.","Feliz Navidad a todos."],
+["Happy New Year","Feliz Año Nuevo","feh-LEES AH-nyoh NWEH-voh","Happy New Year!","¡Feliz Año Nuevo!"],
+["Cheers!","¡Salud!","sah-LOOD","Cheers to the team!","¡Salud al equipo!"],
+["Bless you","Salud","sah-LOOD","Bless you, you sneezed.","Salud, estornudaste."],
+["Take care","Cuídate","KWEE-dah-teh","Take care of yourself.","Cuídate mucho."],
+["Good luck","Buena suerte","BWEH-nah SWEHR-teh","Good luck on the exam.","Buena suerte en el examen."],
+["What's wrong?","¿Qué pasa?","keh PAH-sah","What's wrong with you?","¿Qué te pasa?"],
+["I like it","Me gusta","meh GOOS-tah","I like this song.","Me gusta esta canción."],
+["I don't like it","No me gusta","noh meh GOOS-tah","I don't like the cold.","No me gusta el frío."],
+["It depends","Depende","deh-PEHN-deh","It depends on the weather.","Depende del clima."],
+["I'm ready","Estoy listo","ehs-TOY LEES-toh","I'm ready to leave.","Estoy listo para salir."],
+["I can't","No puedo","noh PWEH-doh","I can't go today.","No puedo ir hoy."],
+["I must","Debo","DEH-boh","I must study tonight.","Debo estudiar esta noche."],
+["It's raining","Está lloviendo","ehs-TAH yoh-vee-EHN-doh","It's raining outside.","Está lloviendo afuera."],
+["It's hot","Hace calor","AH-seh kah-LOR","It's very hot today.","Hace mucho calor hoy."],
+["It's cold","Hace frío","AH-seh FREE-oh","It's cold this morning.","Hace frío esta mañana."],
+["What a pity!","¡Qué lástima!","keh LAHS-tee-mah","What a pity you can't come.","¡Qué lástima que no puedas venir!"],
+["Of course not","Claro que no","KLAH-roh keh NOH","Of course not, don't worry.","Claro que no, no te preocupes."],
+["Be careful","Ten cuidado","tehn kwee-DAH-doh","Be careful on the road.","Ten cuidado en el camino."],
+["What's your name?","¿Cómo te llamas?","KOH-moh teh YAH-mahs","What's your name, sir?","¿Cómo se llama usted?"],
+["I'm from...","Soy de...","SOY deh","I'm from the United States.","Soy de los Estados Unidos."],
+["Where are you from?","¿De dónde eres?","deh DOHN-deh EH-rehs","Where are you from originally?","¿De dónde eres originalmente?"],
+["I'm learning Spanish","Estoy aprendiendo español","ehs-TOY ah-prehn-dee-EHN-doh ehs-pah-NYOL","I'm learning Spanish at school.","Estoy aprendiendo español en la escuela."],
+["Nice weather","Buen tiempo","bwehn tee-EHM-poh","Nice weather for a walk.","Buen tiempo para caminar."],
+["Have a nice day","Que tengas buen día","keh TEHN-gahs bwehn DEE-ah","Have a nice day, friend.","Que tengas buen día, amigo."],
+["See you soon","Hasta pronto","AHS-tah PROHN-toh","See you soon, take care.","Hasta pronto, cuídate."],
+["It's okay","Está bien","ehs-TAH bee-EHN","It's okay, don't worry.","Está bien, no te preocupes."],
+["I'm in a hurry","Tengo prisa","TEHN-goh PREE-sah","I'm in a hurry this morning.","Tengo prisa esta mañana."],
+["Calm down","Cálmate","KAHL-mah-teh","Calm down, everything is fine.","Cálmate, todo está bien."],
+["I'm full","Estoy lleno","ehs-TOY YEH-noh","I'm full, thank you.","Estoy lleno, gracias."],
+["Me too","Yo también","yoh tahm-bee-EHN","Me too, I love pizza.","Yo también, me encanta la pizza."],
+["Never mind","No importa","noh eem-POR-tah","Never mind, forget it.","No importa, olvídalo."],
+["Enjoy your meal","Buen provecho","bwehn proh-VEH-choh","Enjoy your meal, everyone.","Buen provecho, todos."],
+["In my opinion","En mi opinión","ehn mee oh-pee-nee-OHN","In my opinion, it's a good idea.","En mi opinión, es una buena idea."],
+["As soon as possible","Lo antes posible","loh AHN-tehs poh-SEE-bleh","Finish as soon as possible.","Termina lo antes posible."],
+["More or less","Más o menos","mahs oh MEH-nohs","I feel more or less okay.","Me siento más o menos bien."],
+["On the other hand","Por otro lado","por OH-troh LAH-doh","On the other hand, it's cheap.","Por otro lado, es barato."],
+["Right away","Enseguida","ehn-seh-GEE-dah","I'll be there right away.","Llego enseguida."],
+["By the way","Por cierto","por see-EHR-toh","By the way, I forgot to tell you.","Por cierto, olvidé decirte."],
+["Once upon a time","Érase una vez","EH-rah-seh OO-nah VEHS","Once upon a time, there was a king.","Érase una vez, había un rey."],
+["In other words","Es decir","ehs deh-SEER","In other words, we agree.","Es decir, estamos de acuerdo."],
+["At least","Al menos","ahl MEH-nohs","At least we tried.","Al menos lo intentamos."],
+["In front of","Enfrente de","ehn-FREHN-teh deh","The store is in front of the park.","La tienda está enfrente del parque."],
+["Behind","Detrás de","deh-TRAHS deh","Behind the house.","Detrás de la casa."],
+["Next to","Al lado de","ahl LAH-doh deh","Next to the bank.","Al lado del banco."],
+["Far from","Lejos de","LEH-hohs deh","Far from the city.","Lejos de la ciudad."],
+["Close to","Cerca de","SEHR-kah deh","Close to the school.","Cerca de la escuela."],
+["Inside","Dentro de","DEHN-troh deh","Inside the box.","Dentro de la caja."],
+["Outside","Fuera de","FWEH-rah deh","Outside the building.","Fuera del edificio."],
+["On top of","Encima de","ehn-SEE-mah deh","On top of the table.","Encima de la mesa."],
+["Under","Debajo de","deh-BAH-hoh deh","Under the bed.","Debajo de la cama."],
+["Around","Alrededor de","ahl-rreh-deh-DOR deh","Around the corner.","Alrededor de la esquina."],
+["Together","Juntos","HOON-tohs","We work together.","Trabajamos juntos."],
+["Alone","Solo","SOH-loh","I live alone.","Vivo solo."],
+["Again","Otra vez","OH-trah VEHS","Try again.","Intenta otra vez."],
+["Suddenly","De repente","deh rreh-PEHN-teh","Suddenly, it started raining.","De repente, empezó a llover."],
+["Slowly","Despacio","dehs-PAH-see-oh","Walk slowly.","Camina despacio."],
+["Quickly","Rápidamente","RRAH-pee-dah-MEHN-teh","Come quickly!","¡Ven rápidamente!"],
+["Exactly","Exactamente","ehk-sahk-tah-MEHN-teh","Exactly what I thought.","Exactamente lo que pensé."],
+["Unfortunately","Desafortunadamente","dehs-ah-for-too-nah-dah-MEHN-teh","Unfortunately, I can't go.","Desafortunadamente, no puedo ir."],
+["Anyway","De todos modos","deh TOH-dohs MOH-dohs","Anyway, let's continue.","De todos modos, continuemos."],
+["Meanwhile","Mientras tanto","mee-EHN-trahs TAHN-toh","Meanwhile, wait here.","Mientras tanto, espera aquí."],
+["Instead of","En vez de","ehn VEHS deh","Instead of coffee, have tea.","En vez de café, toma té."],
+["According to","Según","seh-GOON","According to the news.","Según las noticias."],
+["For example","Por ejemplo","por eh-HEHM-ploh","For example, this one.","Por ejemplo, este."],
+["In general","En general","ehn heh-neh-RAHL","In general, it's good.","En general, está bien."],
+["At the same time","Al mismo tiempo","ahl MEES-moh tee-EHM-poh","Talk and eat at the same time.","Hablar y comer al mismo tiempo."],
+["Little by little","Poco a poco","POH-koh ah POH-koh","Little by little we learn.","Poco a poco aprendemos."],
+["On the way","En camino","ehn kah-MEE-noh","I'm on the way home.","Estoy en camino a casa."],
+["So far","Hasta ahora","AHS-tah ah-OH-rah","So far, so good.","Hasta ahora, todo bien."],
+["From time to time","De vez en cuando","deh VEHS ehn KWAHN-doh","I cook from time to time.","Cocino de vez en cuando."]
+]},
+];
+
+// ===== APP LOGIC =====
+const STORAGE_KEY='spanish_words_learned';
+let learned=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'));
+
+function saveLearned(){localStorage.setItem(STORAGE_KEY,JSON.stringify([...learned]))}
+
+function wordId(ci,wi){return ci+'-'+wi}
+
+function updateProgress(){
+ const total=CATEGORIES.reduce((s,c)=>s+c.words.length,0);
+ document.getElementById('progressBadge').textContent=learned.size+' / '+total+' learned';
+}
+
+function updateCatLearned(ci){
+ const cat=CATEGORIES[ci];
+ const el=document.getElementById('catLearned-'+ci);
+ const count=cat.words.filter((_,wi)=>learned.has(wordId(ci,wi))).length;
+ el.textContent=count>0?count+'/'+cat.words.length+' learned':'';
+}
+
+function toggleWord(ci,wi){
+ const id=wordId(ci,wi);
+ const row=document.getElementById('row-'+id);
+ if(learned.has(id)){learned.delete(id);row.classList.remove('learned')}
+ else{learned.add(id);row.classList.add('learned')}
+ saveLearned();updateProgress();updateCatLearned(ci);
+}
+
+function toggleCategory(ci){
+ document.getElementById('cat-'+ci).classList.toggle('open');
+}
+
+function renderAll(){
+ const main=document.getElementById('mainContent');
+ const nav=document.getElementById('catNavInner');
+ let html='';
+ let navHtml='';
+ CATEGORIES.forEach((cat,ci)=>{
+  navHtml+=`<button class="cat-btn" onclick="document.getElementById('cat-${ci}').scrollIntoView({behavior:'smooth'});document.getElementById('cat-${ci}').classList.add('open')">${cat.emoji} ${cat.name}</button>`;
+  html+=`<section class="category" id="cat-${ci}">
+   <div class="cat-header" onclick="toggleCategory(${ci})">
+    <div class="cat-header-left">
+     <span class="cat-emoji">${cat.emoji}</span>
+     <span class="cat-name">${cat.name}</span>
+     <span class="cat-count">(${cat.words.length})</span>
+    </div>
+    <span class="cat-learned" id="catLearned-${ci}"></span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+   </div>
+   <div class="cat-body">`;
+  cat.words.forEach((w,wi)=>{
+   const id=wordId(ci,wi);
+   const isL=learned.has(id);
+   html+=`<div class="word-row${isL?' learned':''}" id="row-${id}" onclick="toggleWord(${ci},${wi})">
+    <div><span class="word-en">${w[0]}</span> <span class="check-mark">&#10003;</span><span class="word-pron">${w[2]}</span><div class="word-example"><b>${w[3]}</b></div></div>
+    <div><span class="word-es">${w[1]}</span> <button class="speak-btn" data-text="${escAttr(w[1])}" onclick="event.stopPropagation();speakFromEl(this)">🔊</button><div class="word-example">${w[4]}</div></div>
+   </div>`;
+  });
+  html+=`</div></section>`;
+ });
+ main.innerHTML=html;
+ nav.innerHTML=navHtml;
+ CATEGORIES.forEach((_,ci)=>updateCatLearned(ci));
+ updateProgress();
+}
+
+// Search
+document.getElementById('searchInput').addEventListener('input',function(){
+ const q=this.value.toLowerCase().trim();
+ CATEGORIES.forEach((cat,ci)=>{
+  let anyVisible=false;
+  cat.words.forEach((w,wi)=>{
+   const id=wordId(ci,wi);
+   const row=document.getElementById('row-'+id);
+   const match=!q||w[0].toLowerCase().includes(q)||w[1].toLowerCase().includes(q)||w[2].toLowerCase().includes(q);
+   row.classList.toggle('hidden',!match);
+   if(match) anyVisible=true;
+  });
+  const sec=document.getElementById('cat-'+ci);
+  sec.style.display=(!q||anyVisible)?'':'none';
+  if(q&&anyVisible) sec.classList.add('open');
+ });
+});
+
+// ====== VOICE ENGINE ======
+function escAttr(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function speakFromEl(el){
+ var text=el.dataset.text,lang=el.dataset.lang||'es-ES';
+ el.classList.add('playing');
+ window.speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(text);
+ u.lang=lang;
+ var sel=document.getElementById('spd');
+ u.rate=sel?parseFloat(sel.value):0.8;
+ var voices=window.speechSynthesis.getVoices();
+ var m=voices.find(function(v){return v.lang.startsWith('es')});
+ if(m)u.voice=m;
+ u.onend=function(){el.classList.remove('playing')};
+ u.onerror=function(){el.classList.remove('playing')};
+ window.speechSynthesis.speak(u);
+}
+if(window.speechSynthesis){window.speechSynthesis.getVoices();if(window.speechSynthesis.onvoiceschanged!==undefined)window.speechSynthesis.onvoiceschanged=function(){window.speechSynthesis.getVoices()}}
+
+renderAll();
+</script>
+</body>
+</html>

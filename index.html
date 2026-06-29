@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Learn Spanish in 60 Days — English to Spanish Course</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spanish 60">
+<meta name="theme-color" content="#dc2626">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #dc2626;
+  --primary-dark: #b91c1c;
+  --primary-light: #fef2f2;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --bg: #f8fafc;
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #cbd5e1;
+  --sidebar-active: #dc2626;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --border: #e2e8f0;
+  --words-bg: #fef3c7;
+  --pattern-bg: #ede9fe;
+  --convo-bg: #ecfdf5;
+  --exercise-bg: #fce7f3;
+  --speak-bg: #e0f2fe;
+  --challenge-bg: #fef2f2;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 280px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  overflow-y: auto;
+  z-index: 100;
+  transition: transform 0.3s;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.sidebar-header {
+  padding: 20px;
+  background: rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.sidebar-header h1 {
+  font-size: 16px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.sidebar-header p {
+  font-size: 12px;
+  color: var(--sidebar-text);
+}
+
+.sidebar-progress {
+  padding: 12px 20px;
+  background: rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+
+.progress-text {
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--sidebar-text);
+}
+
+.sidebar-links {
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar-links a {
+  display: block;
+  padding: 8px 0;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sidebar-links a:hover { color: #fbbf24; }
+
+.week-group { border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+.week-header {
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.week-header:hover { background: rgba(255,255,255,0.05); }
+
+.week-header .arrow {
+  transition: transform 0.2s;
+  font-size: 10px;
+}
+
+.week-header.open .arrow { transform: rotate(90deg); }
+
+.week-days {
+  display: none;
+  padding-bottom: 8px;
+}
+
+.week-days.open { display: block; }
+
+.day-link {
+  display: flex;
+  align-items: center;
+  padding: 8px 20px 8px 32px;
+  font-size: 13px;
+  color: var(--sidebar-text);
+  cursor: pointer;
+  transition: all 0.2s;
+  gap: 8px;
+}
+
+.day-link:hover { background: rgba(255,255,255,0.05); color: #fff; }
+
+.day-link.active {
+  background: var(--sidebar-active);
+  color: #fff;
+  font-weight: 500;
+}
+
+.day-link .check {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.day-link .check.done {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+/* Topbar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 280px;
+  right: 0;
+  height: calc(60px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 24px;
+  padding-right: 24px;
+  z-index: 90;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text);
+  min-width: 44px;
+  min-height: 44px;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+}
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.topbar-right {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+.btn-outline:hover { background: var(--bg); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { background: #059669; }
+
+/* Main Content */
+.main {
+  margin-left: 280px;
+  margin-top: calc(60px + env(safe-area-inset-top, 0px));
+  padding: 32px;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  max-width: 900px;
+}
+
+.day-header {
+  margin-bottom: 32px;
+}
+
+.day-number {
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.day-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.day-goal {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+}
+
+.day-goal strong { color: var(--primary); }
+
+/* Sections */
+.section {
+  margin-bottom: 32px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.section-header {
+  padding: 16px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-header .icon { font-size: 22px; }
+.section-header .time { font-size: 12px; color: var(--text-light); font-weight: 400; margin-left: auto; }
+
+.section-body { padding: 0 20px 20px; }
+
+.section-words .section-header { background: var(--words-bg); }
+.section-pattern .section-header { background: var(--pattern-bg); }
+.section-convo .section-header { background: var(--convo-bg); }
+.section-exercise .section-header { background: var(--exercise-bg); }
+.section-speak .section-header { background: var(--speak-bg); }
+.section-challenge .section-header { background: var(--challenge-bg); }
+
+/* Word Table */
+.word-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.word-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  border-bottom: 2px solid var(--border);
+}
+
+.word-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  vertical-align: top;
+}
+
+.word-table tr:last-child td { border-bottom: none; }
+
+.word-en { font-weight: 600; color: var(--primary-dark); font-size: 16px; }
+.word-es { font-size: 15px; font-weight: 500; color: #5b21b6; }
+.word-pron { color: var(--text-light); font-size: 13px; font-style: italic; }
+
+.word-examples {
+  margin-top: 8px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.word-examples li {
+  margin-bottom: 6px;
+  font-size: 14px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.word-examples li::before {
+  content: '\25B8';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+}
+
+.word-examples .es-trans {
+  display: block;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+/* Pattern */
+.pattern-box {
+  background: var(--pattern-bg);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.pattern-en {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+.pattern-arrow { font-size: 24px; color: var(--text-light); margin: 4px 0; }
+
+.pattern-es {
+  font-size: 20px;
+  font-weight: 600;
+  color: #5b21b6;
+}
+
+.pattern-grammar {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-light);
+  font-style: italic;
+  background: rgba(255,255,255,0.5);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.pattern-examples {
+  list-style: none;
+  padding: 0;
+}
+
+.pattern-examples li {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pattern-examples li:last-child { border-bottom: none; }
+
+.pattern-examples .en { font-weight: 500; font-size: 15px; }
+.pattern-examples .es {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+/* Conversation */
+.convo {
+  margin-bottom: 20px;
+  background: var(--bg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.convo-title {
+  padding: 10px 16px;
+  background: var(--convo-bg);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.convo-line {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  align-items: start;
+}
+
+.convo-line:last-child { border-bottom: none; }
+
+.convo-speaker {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.convo-es {
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+/* Exercises */
+.exercise {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+
+.exercise-type {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.exercise-q {
+  margin-bottom: 8px;
+  font-size: 14px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.exercise-q .blank {
+  display: inline-block;
+  min-width: 80px;
+  border-bottom: 2px solid var(--primary);
+  margin: 0 4px;
+}
+
+.exercise-hint {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.answer-key {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #f0fdf4;
+  border-radius: 8px;
+  border: 1px dashed var(--success);
+}
+
+.answer-key summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--success);
+}
+
+.answer-key .answers {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Speaking */
+.speak-item {
+  padding: 10px 16px;
+  background: var(--bg);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.speak-item .es-text {
+  display: block;
+  color: var(--text-light);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+/* Challenge */
+.challenge-text {
+  font-size: 15px;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+/* Day Navigation */
+.day-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.day-nav .btn { min-width: 140px; justify-content: center; }
+
+/* Complete Day Button */
+.complete-section {
+  text-align: center;
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* Revision day */
+.revision-section { margin-bottom: 20px; }
+.revision-section h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--primary);
+}
+
+.vocab-review {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.vocab-chip {
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 6px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.vocab-chip .en { font-weight: 600; }
+.vocab-chip .es { color: var(--text-light); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .topbar { left: 0; padding-left: 12px; padding-right: 12px; }
+  .topbar-title { font-size: 14px; }
+  .menu-btn { display: block; }
+  .btn { padding: 10px 12px; font-size: 12px; min-height: 44px; }
+  .convo-line { grid-template-columns: 1fr; gap: 4px; }
+  .convo-es { padding-left: 0; }
+  .day-title { font-size: 22px; }
+  .day-nav { gap: 8px; }
+  .day-nav .btn { min-width: 100px; font-size: 13px; }
+}
+
+/* Print Styles */
+@media print {
+  .sidebar, .topbar, .day-nav, .menu-btn, .btn, .complete-section, .sidebar-overlay { display: none !important; }
+  .main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .day-header { page-break-after: avoid; }
+  .section { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; margin-bottom: 20px; }
+  .day-number { color: #000; }
+  body { font-size: 12pt; }
+  .word-table { font-size: 11pt; }
+  .print-day-break { page-break-before: always; }
+  .print-show { display: block !important; }
+  a { color: #000; text-decoration: none; }
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+
+.sidebar-overlay.open { display: block; }
+
+/* Voice Controls */
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.speak-btn:hover { background: var(--primary); color: #fff; }
+.speak-btn.playing { background: var(--primary); color: #fff; animation: pulse-voice 1s infinite; }
+.speak-btn.sm { width: 22px; height: 22px; font-size: 11px; }
+
+.mic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.mic-btn:hover { background: #fee2e2; }
+.mic-btn.recording { background: var(--primary); color: #fff; animation: pulse-voice 1s infinite; }
+
+@keyframes pulse-voice {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+.speed-control select {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  background: #fff;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.convo-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--success);
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 10px;
+  transition: all 0.2s;
+  vertical-align: middle;
+}
+.convo-play-btn:hover { background: #059669; }
+.convo-play-btn.playing-convo { background: var(--primary); }
+
+.mic-result {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 8px;
+  animation: fadeIn 0.3s;
+}
+.mic-result.good { background: #dcfce7; color: #15803d; }
+.mic-result.try-again { background: #fef2f2; color: #b91c1c; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+.speak-item-wrap { display: flex; align-items: flex-start; gap: 8px; }
+.speak-item-wrap .speak-item-content { flex: 1; }
+.speak-item-wrap .speak-item-btns { display: flex; gap: 6px; align-items: center; flex-shrink: 0; padding-top: 2px; }
+
+.convo-line-highlight { background: #e0f2fe !important; transition: background 0.3s; }
+
+@media print {
+  .speak-btn, .mic-btn, .speed-control, .convo-play-btn, .mic-result, .speak-item-btns { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>Learn Spanish in 60 Days</h1>
+    <p>English to Spanish Course</p>
+  </div>
+  <div class="sidebar-progress">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="progress-text" id="progressText">0/60 days completed</div>
+  </div>
+  <div class="sidebar-links">
+    <a href="words.html">1000 Essential Words</a>
+  </div>
+  <nav id="sidebarNav"></nav>
+</aside>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" onclick="toggleSidebar()">&#9776;</button>
+    <span class="topbar-title" id="topbarTitle">Day 1</span>
+  </div>
+  <div class="topbar-right">
+    <div class="speed-control">
+      <label for="speedControl">Speed:</label>
+      <select id="speedControl">
+        <option value="0.5">Slow</option>
+        <option value="0.8" selected>Normal</option>
+        <option value="1.1">Fast</option>
+      </select>
+    </div>
+    <button class="btn btn-outline" onclick="printDay()">Print Day</button>
+    <button class="btn btn-outline" onclick="printWeek()">Print Week</button>
+  </div>
+</header>
+
+<main class="main" id="content"></main>
+
+<script>
+const COURSE = [];
+
+const WEEKS = [
+  { num: 1, title: 'First Steps — Primeros Pasos', days: [1,2,3,4,5,6,7] },
+  { num: 2, title: 'Daily Routine — Rutina Diaria', days: [8,9,10,11,12,13,14] },
+  { num: 3, title: 'First Patterns — Primeros Patrones', days: [15,16,17,18,19,20,21] },
+  { num: 4, title: 'Past & Future — Pasado y Futuro', days: [22,23,24,25,26,27,28] },
+  { num: 5, title: 'Real Conversations — Conversaciones Reales', days: [29,30,31,32,33,34,35] },
+  { num: 6, title: 'Social Spanish — Español Social', days: [36,37,38,39,40,41,42] },
+  { num: 7, title: 'Speak with Confidence — Habla con Confianza', days: [43,44,45,46,47,48,49] },
+  { num: 8, title: 'Better Spanish — Mejor Español', days: [50,51,52,53,54,55,56] },
+  { num: 9, title: 'Final Week — Semana Final', days: [57,58,59,60] },
+];
+
+// ===== DAY 1 =====
+COURSE[1] = {
+  day: 1, titleEn: 'Greetings & Self Introduction', titleEs: 'Saludos y Presentación',
+  goal: 'After today you will be able to greet people and introduce yourself in Spanish.',
+  words: [
+    { en: 'Hello', es: 'Hola', pron: 'OH-lah', ex: [
+      { en: 'Hello, how are you?', es: '¡Hola! ¿Cómo estás?' },
+      { en: 'Hello everyone!', es: '¡Hola a todos!' }
+    ]},
+    { en: 'Good morning', es: 'Buenos días', pron: 'BWEH-nohs DEE-ahs', ex: [
+      { en: 'Good morning, sir.', es: 'Buenos días, señor.' },
+      { en: 'Good morning! Did you sleep well?', es: '¡Buenos días! ¿Dormiste bien?' }
+    ]},
+    { en: 'Good afternoon', es: 'Buenas tardes', pron: 'BWEH-nahs TAR-dehs', ex: [
+      { en: 'Good afternoon, ma\'am.', es: 'Buenas tardes, señora.' },
+      { en: 'Good afternoon, welcome to the office.', es: 'Buenas tardes, bienvenido a la oficina.' }
+    ]},
+    { en: 'Good evening / Good night', es: 'Buenas noches', pron: 'BWEH-nahs NOH-chehs', ex: [
+      { en: 'Good night, see you tomorrow.', es: 'Buenas noches, nos vemos mañana.' },
+      { en: 'Good evening, please come in.', es: 'Buenas noches, pase adelante.' }
+    ]},
+    { en: 'Goodbye', es: 'Adiós', pron: 'ah-dee-OHS', ex: [
+      { en: 'Goodbye, have a nice day!', es: '¡Adiós, que tengas un buen día!' },
+      { en: 'Goodbye, see you soon.', es: 'Adiós, hasta pronto.' }
+    ]},
+    { en: 'See you later', es: 'Hasta luego', pron: 'AH-stah LWEH-goh', ex: [
+      { en: 'See you later, friend!', es: '¡Hasta luego, amigo!' },
+      { en: 'See you later at the party.', es: 'Hasta luego en la fiesta.' }
+    ]},
+    { en: 'My', es: 'Mi / Mis', pron: 'mee / mees', ex: [
+      { en: 'My name is Ana.', es: 'Mi nombre es Ana.' },
+      { en: 'My friends are here.', es: 'Mis amigos están aquí.' }
+    ]},
+    { en: 'Name', es: 'Nombre', pron: 'NOHM-breh', ex: [
+      { en: 'What is your name?', es: '¿Cuál es tu nombre?' },
+      { en: 'My name is Carlos.', es: 'Mi nombre es Carlos.' }
+    ]},
+    { en: 'I', es: 'Yo', pron: 'yoh', ex: [
+      { en: 'I am from Mexico.', es: 'Yo soy de México.' },
+      { en: 'I am happy.', es: 'Yo estoy feliz.' }
+    ]},
+    { en: 'You (informal)', es: 'Tú', pron: 'too', ex: [
+      { en: 'You are very nice.', es: 'Tú eres muy amable.' },
+      { en: 'How are you?', es: '¿Cómo estás tú?' }
+    ]},
+    { en: 'You (formal)', es: 'Usted', pron: 'oo-STED', ex: [
+      { en: 'How are you, sir?', es: '¿Cómo está usted, señor?' },
+      { en: 'Where are you from?', es: '¿De dónde es usted?' }
+    ]},
+    { en: 'Am / Is / Are (permanent)', es: 'Soy / Es / Eres', pron: 'soy / ehs / EH-rehs', ex: [
+      { en: 'I am a teacher.', es: 'Soy maestro.' },
+      { en: 'She is my sister.', es: 'Ella es mi hermana.' }
+    ]},
+    { en: 'From', es: 'De', pron: 'deh', ex: [
+      { en: 'I am from Spain.', es: 'Soy de España.' },
+      { en: 'Where are you from?', es: '¿De dónde eres?' }
+    ]},
+    { en: 'Nice / Pleased', es: 'Encantado / Encantada', pron: 'ehn-kahn-TAH-doh / ehn-kahn-TAH-dah', ex: [
+      { en: 'Nice to meet you. (male speaking)', es: 'Encantado de conocerte.' },
+      { en: 'Nice to meet you. (female speaking)', es: 'Encantada de conocerte.' }
+    ]},
+    { en: 'To meet / To know', es: 'Conocer', pron: 'koh-noh-SEHR', ex: [
+      { en: 'Nice to meet you.', es: 'Mucho gusto en conocerte.' },
+      { en: 'I want to meet you.', es: 'Quiero conocerte.' }
+    ]},
+    { en: 'Thank you', es: 'Gracias', pron: 'GRAH-see-ahs', ex: [
+      { en: 'Thank you very much.', es: 'Muchas gracias.' },
+      { en: 'Thank you for your help.', es: 'Gracias por tu ayuda.' }
+    ]},
+    { en: 'Please', es: 'Por favor', pron: 'pohr fah-VOHR', ex: [
+      { en: 'Please sit down.', es: 'Siéntese, por favor.' },
+      { en: 'Water, please.', es: 'Agua, por favor.' }
+    ]},
+    { en: 'Sorry / Excuse me', es: 'Lo siento / Perdón', pron: 'loh see-EHN-toh / pehr-DOHN', ex: [
+      { en: 'Sorry, I am late.', es: 'Lo siento, llego tarde.' },
+      { en: 'Excuse me, where is the bathroom?', es: 'Perdón, ¿dónde está el baño?' }
+    ]},
+    { en: 'Yes', es: 'Sí', pron: 'see', ex: [
+      { en: 'Yes, I understand.', es: 'Sí, entiendo.' },
+      { en: 'Yes, please.', es: 'Sí, por favor.' }
+    ]},
+    { en: 'No', es: 'No', pron: 'noh', ex: [
+      { en: 'No, thank you.', es: 'No, gracias.' },
+      { en: 'No problem.', es: 'No hay problema.' }
+    ]},
+  ],
+  patterns: [
+    {
+      en: 'My name is ___.',
+      es: 'Me llamo ___. / Mi nombre es ___.',
+      grammar: '"Me llamo" literally means "I call myself." It uses the reflexive verb llamarse. "Mi nombre es" is more literal: "My name is." Both are correct; "Me llamo" is more common in conversation.',
+      examples: [
+        { en: 'My name is Carlos.', es: 'Me llamo Carlos.' },
+        { en: 'My name is Maria.', es: 'Mi nombre es María.' },
+        { en: 'My name is David.', es: 'Me llamo David.' },
+        { en: 'Her name is Lucia.', es: 'Ella se llama Lucía.' },
+      ]
+    },
+    {
+      en: 'I am from ___.',
+      es: 'Soy de ___.',
+      grammar: '"Soy" is the first-person form of "ser" (to be) for permanent/inherent qualities. "De" means "from." Origin is considered permanent, so use "ser," not "estar."',
+      examples: [
+        { en: 'I am from Mexico.', es: 'Soy de México.' },
+        { en: 'I am from the United States.', es: 'Soy de los Estados Unidos.' },
+        { en: 'I am from a small town.', es: 'Soy de un pueblo pequeño.' },
+        { en: 'We are from Colombia.', es: 'Somos de Colombia.' },
+      ]
+    },
+    {
+      en: 'I am ___.',
+      es: 'Soy ___. / Estoy ___.',
+      grammar: 'Spanish has TWO verbs for "to be": SER (permanent traits: nationality, profession, identity) and ESTAR (temporary states: emotions, location, conditions). "Soy maestro" = I am a teacher (identity). "Estoy feliz" = I am happy (right now).',
+      examples: [
+        { en: 'I am happy.', es: 'Estoy feliz.' },
+        { en: 'I am a student.', es: 'Soy estudiante.' },
+        { en: 'I am tired.', es: 'Estoy cansado.' },
+        { en: 'I am tall.', es: 'Soy alto.' },
+        { en: 'I am ready.', es: 'Estoy listo.' },
+      ]
+    },
+  ],
+  conversations: [
+    {
+      title: 'Meeting Someone — Conociendo a alguien',
+      lines: [
+        { speaker: 'Carlos', en: 'Hello! Good morning.', es: '¡Hola! Buenos días.' },
+        { speaker: 'Ana', en: 'Good morning! How are you?', es: '¡Buenos días! ¿Cómo estás?' },
+        { speaker: 'Carlos', en: 'I am fine, thank you. And you?', es: 'Estoy bien, gracias. ¿Y tú?' },
+        { speaker: 'Ana', en: 'I am good. My name is Ana. What is your name?', es: 'Estoy bien. Me llamo Ana. ¿Cómo te llamas?' },
+        { speaker: 'Carlos', en: 'My name is Carlos. I am from Madrid.', es: 'Me llamo Carlos. Soy de Madrid.' },
+        { speaker: 'Ana', en: 'Nice to meet you, Carlos!', es: '¡Encantada de conocerte, Carlos!' },
+        { speaker: 'Carlos', en: 'Nice to meet you too. Thank you.', es: 'Igualmente. Gracias.' },
+      ]
+    },
+    {
+      title: 'Meeting a Neighbor — Conociendo a un vecino',
+      lines: [
+        { speaker: 'Miguel', en: 'Good evening! Are you new here?', es: '¡Buenas noches! ¿Eres nuevo aquí?' },
+        { speaker: 'Sofia', en: 'Yes, I am new. My name is Sofia.', es: 'Sí, soy nueva. Me llamo Sofía.' },
+        { speaker: 'Miguel', en: 'Welcome! My name is Miguel. I am from this neighborhood.', es: '¡Bienvenida! Me llamo Miguel. Soy de este barrio.' },
+        { speaker: 'Sofia', en: 'Thank you. Nice to meet you.', es: 'Gracias. Encantada de conocerte.' },
+        { speaker: 'Miguel', en: 'Nice to meet you too. Please come for coffee sometime.', es: 'Igualmente. Ven a tomar un café algún día.' },
+        { speaker: 'Sofia', en: 'Yes, of course. Thank you!', es: 'Sí, por supuesto. ¡Gracias!' },
+      ]
+    },
+  ],
+  exercises: [
+    {
+      type: 'Translate to Spanish',
+      questions: [
+        { q: 'Hello, how are you?', a: '¡Hola! ¿Cómo estás?' },
+        { q: 'My name is Maria.', a: 'Me llamo María. / Mi nombre es María.' },
+        { q: 'I am from Mexico.', a: 'Soy de México.' },
+        { q: 'Nice to meet you.', a: 'Encantado/Encantada de conocerte. / Mucho gusto.' },
+        { q: 'Please sit down.', a: 'Siéntese, por favor.' },
+        { q: 'Thank you very much.', a: 'Muchas gracias.' },
+        { q: 'I am fine.', a: 'Estoy bien.' },
+        { q: 'Good night.', a: 'Buenas noches.' },
+      ]
+    },
+    {
+      type: 'Fill in the Blanks',
+      questions: [
+        { q: 'Me ___ Carlos.', hint: 'My name is', a: 'llamo' },
+        { q: '___ de España.', hint: 'I am from', a: 'Soy' },
+        { q: 'Buenos ___, señor.', hint: 'morning', a: 'días' },
+        { q: 'Encantado de ___.', hint: 'to meet you', a: 'conocerte' },
+        { q: 'Muchas ___.', hint: 'thank you', a: 'gracias' },
+        { q: 'Lo ___, llego tarde.', hint: 'sorry', a: 'siento' },
+        { q: '¿Cómo ___?', hint: 'are you', a: 'estás' },
+        { q: 'Hasta ___.', hint: 'later', a: 'luego' },
+      ]
+    },
+    {
+      type: 'Match the Pairs',
+      questions: [
+        { q: 'Good morning', a: 'Buenos días' },
+        { q: 'Thank you', a: 'Gracias' },
+        { q: 'Sorry', a: 'Lo siento' },
+        { q: 'Please', a: 'Por favor' },
+        { q: 'Goodbye', a: 'Adiós' },
+        { q: 'Good night', a: 'Buenas noches' },
+        { q: 'How are you?', a: '¿Cómo estás?' },
+        { q: 'My name is...', a: 'Me llamo...' },
+      ]
+    },
+  ],
+  speaking: [
+    { en: 'Hello! My name is ___. I am from ___.', es: '¡Hola! Me llamo ___. Soy de ___.' },
+    { en: 'Good morning! How are you? I am fine, thank you.', es: '¡Buenos días! ¿Cómo estás? Estoy bien, gracias.' },
+    { en: 'Nice to meet you. Welcome to my home.', es: 'Encantado de conocerte. Bienvenido a mi casa.' },
+    { en: 'Please sit down. Thank you very much.', es: 'Siéntese, por favor. Muchas gracias.' },
+    { en: 'Sorry, I am late. Good night, see you tomorrow.', es: 'Lo siento, llego tarde. Buenas noches, nos vemos mañana.' },
+  ],
+  challenge: 'Say 5 sentences about yourself in Spanish:\n1. Say your name (Me llamo...)\n2. Where you are from (Soy de...)\n3. How you are feeling (Estoy...)\n4. Greet someone (Hola / Buenos días...)\n5. Say thank you (Gracias...)',
+};
+
+// ===== DAY 2 =====
+COURSE[2] = {
+  day: 2, titleEn: 'Family Members', titleEs: 'La Familia',
+  goal: 'After today you will be able to talk about your family members in Spanish.',
+  words: [
+    { en: 'Family', es: 'Familia', pron: 'fah-MEE-lee-ah', ex: [
+      { en: 'My family is big.', es: 'Mi familia es grande.' },
+      { en: 'I love my family.', es: 'Amo a mi familia.' }
+    ]},
+    { en: 'Father', es: 'Padre / Papá', pron: 'PAH-dreh / pah-PAH', ex: [
+      { en: 'My father is a teacher.', es: 'Mi padre es maestro.' },
+      { en: 'My dad is very kind.', es: 'Mi papá es muy amable.' }
+    ]},
+    { en: 'Mother', es: 'Madre / Mamá', pron: 'MAH-dreh / mah-MAH', ex: [
+      { en: 'My mother cooks very well.', es: 'Mi madre cocina muy bien.' },
+      { en: 'I love my mom.', es: 'Amo a mi mamá.' }
+    ]},
+    { en: 'Brother', es: 'Hermano', pron: 'ehr-MAH-noh', ex: [
+      { en: 'My brother is older than me.', es: 'Mi hermano es mayor que yo.' },
+      { en: 'I have two brothers.', es: 'Tengo dos hermanos.' }
+    ]},
+    { en: 'Sister', es: 'Hermana', pron: 'ehr-MAH-nah', ex: [
+      { en: 'My sister is very smart.', es: 'Mi hermana es muy inteligente.' },
+      { en: 'I have one sister.', es: 'Tengo una hermana.' }
+    ]},
+    { en: 'Son', es: 'Hijo', pron: 'EE-hoh', ex: [
+      { en: 'My son goes to school.', es: 'Mi hijo va a la escuela.' },
+      { en: 'My son is five years old.', es: 'Mi hijo tiene cinco años.' }
+    ]},
+    { en: 'Daughter', es: 'Hija', pron: 'EE-hah', ex: [
+      { en: 'My daughter is very good at school.', es: 'Mi hija es muy buena en la escuela.' },
+      { en: 'My daughter likes dancing.', es: 'A mi hija le gusta bailar.' }
+    ]},
+    { en: 'Husband', es: 'Esposo / Marido', pron: 'ehs-POH-soh / mah-REE-doh', ex: [
+      { en: 'My husband works at a bank.', es: 'Mi esposo trabaja en un banco.' },
+      { en: 'My husband is a good person.', es: 'Mi esposo es buena persona.' }
+    ]},
+    { en: 'Wife', es: 'Esposa', pron: 'ehs-POH-sah', ex: [
+      { en: 'My wife is a doctor.', es: 'Mi esposa es doctora.' },
+      { en: 'My wife makes great coffee.', es: 'Mi esposa hace un café excelente.' }
+    ]},
+    { en: 'Grandfather', es: 'Abuelo', pron: 'ah-BWEH-loh', ex: [
+      { en: 'My grandfather tells great stories.', es: 'Mi abuelo cuenta historias geniales.' },
+      { en: 'My grandfather is 80 years old.', es: 'Mi abuelo tiene ochenta años.' }
+    ]},
+    { en: 'Grandmother', es: 'Abuela', pron: 'ah-BWEH-lah', ex: [
+      { en: 'My grandmother lives with us.', es: 'Mi abuela vive con nosotros.' },
+      { en: 'My grandmother loves cooking.', es: 'A mi abuela le encanta cocinar.' }
+    ]},
+    { en: 'Uncle', es: 'Tío', pron: 'TEE-oh', ex: [
+      { en: 'My uncle lives in Barcelona.', es: 'Mi tío vive en Barcelona.' },
+      { en: 'My uncle is very funny.', es: 'Mi tío es muy gracioso.' }
+    ]},
+    { en: 'Aunt', es: 'Tía', pron: 'TEE-ah', ex: [
+      { en: 'My aunt is a nurse.', es: 'Mi tía es enfermera.' },
+      { en: 'My aunt visits us every month.', es: 'Mi tía nos visita cada mes.' }
+    ]},
+    { en: 'Child / Children', es: 'Niño / Niños', pron: 'NEE-nyoh / NEE-nyohs', ex: [
+      { en: 'I have two children.', es: 'Tengo dos niños.' },
+      { en: 'The children are playing.', es: 'Los niños están jugando.' }
+    ]},
+    { en: 'Boy', es: 'Chico / Muchacho', pron: 'CHEE-koh / moo-CHAH-choh', ex: [
+      { en: 'The boy is studying.', es: 'El chico está estudiando.' },
+      { en: 'That boy is my nephew.', es: 'Ese chico es mi sobrino.' }
+    ]},
+    { en: 'Girl', es: 'Chica / Muchacha', pron: 'CHEE-kah / moo-CHAH-chah', ex: [
+      { en: 'The girl is singing.', es: 'La chica está cantando.' },
+      { en: 'That girl is very talented.', es: 'Esa chica es muy talentosa.' }
+    ]},
+    { en: 'Cousin (male / female)', es: 'Primo / Prima', pron: 'PREE-moh / PREE-mah', ex: [
+      { en: 'My cousin lives in Argentina.', es: 'Mi primo vive en Argentina.' },
+      { en: 'I have five cousins.', es: 'Tengo cinco primos.' }
+    ]},
+    { en: 'Friend (male / female)', es: 'Amigo / Amiga', pron: 'ah-MEE-goh / ah-MEE-gah', ex: [
+      { en: 'She is my best friend.', es: 'Ella es mi mejor amiga.' },
+      { en: 'I am going to my friend\'s house.', es: 'Voy a la casa de mi amigo.' }
+    ]},
+    { en: 'Neighbor (male / female)', es: 'Vecino / Vecina', pron: 'veh-SEE-noh / veh-SEE-nah', ex: [
+      { en: 'My neighbor is very helpful.', es: 'Mi vecino es muy servicial.' },
+      { en: 'Our neighbors are nice people.', es: 'Nuestros vecinos son buenas personas.' }
+    ]},
+    { en: 'Love', es: 'Amor / Amar', pron: 'ah-MOHR / ah-MAR', ex: [
+      { en: 'I love my family.', es: 'Amo a mi familia.' },
+      { en: 'Love is important.', es: 'El amor es importante.' }
+    ]},
+  ],
+  patterns: [
+    {
+      en: 'My ___ is ___.',
+      es: 'Mi ___ es ___.',
+      grammar: '"Mi" means "my" (singular). Use "Mis" for plural (Mis hermanos = My brothers). The verb "es" is third-person singular of "ser" — used for describing permanent traits of family members.',
+      examples: [
+        { en: 'My father is a doctor.', es: 'Mi padre es doctor.' },
+        { en: 'My mother is very kind.', es: 'Mi madre es muy amable.' },
+        { en: 'My brother is tall.', es: 'Mi hermano es alto.' },
+        { en: 'My wife is a teacher.', es: 'Mi esposa es maestra.' },
+        { en: 'My children are in school.', es: 'Mis hijos están en la escuela.' },
+      ]
+    },
+    {
+      en: 'I have ___ ___.',
+      es: 'Tengo ___ ___.',
+      grammar: '"Tengo" means "I have" from the verb "tener." Unlike English, Spanish does not use an article before the number: "Tengo dos hermanos" (I have two brothers), not "Tengo unos dos hermanos."',
+      examples: [
+        { en: 'I have two brothers.', es: 'Tengo dos hermanos.' },
+        { en: 'I have one sister.', es: 'Tengo una hermana.' },
+        { en: 'I have three children.', es: 'Tengo tres hijos.' },
+        { en: 'I have a big family.', es: 'Tengo una familia grande.' },
+      ]
+    },
+  ],
+  conversations: [
+    {
+      title: 'Talking About Family — Hablando de la familia',
+      lines: [
+        { speaker: 'Laura', en: 'Hello Maria! How is your family?', es: '¡Hola María! ¿Cómo está tu familia?' },
+        { speaker: 'Maria', en: 'My family is fine, thank you. How about yours?', es: 'Mi familia está bien, gracias. ¿Y la tuya?' },
+        { speaker: 'Laura', en: 'We are all good. How many children do you have?', es: 'Todos estamos bien. ¿Cuántos hijos tienes?' },
+        { speaker: 'Maria', en: 'I have two children. One son and one daughter.', es: 'Tengo dos hijos. Un hijo y una hija.' },
+        { speaker: 'Laura', en: 'That is nice! How old are they?', es: '¡Qué bien! ¿Cuántos años tienen?' },
+        { speaker: 'Maria', en: 'My son is ten and my daughter is seven.', es: 'Mi hijo tiene diez años y mi hija tiene siete.' },
+        { speaker: 'Laura', en: 'My daughter is also seven. They can be friends!', es: 'Mi hija también tiene siete. ¡Pueden ser amigas!' },
+      ]
+    },
+    {
+      title: 'Introducing Your Family — Presentando a tu familia',
+      lines: [
+        { speaker: 'Pedro', en: 'Please come in. Welcome to my home.', es: 'Pasa, por favor. Bienvenido a mi casa.' },
+        { speaker: 'Guest', en: 'Thank you, Pedro.', es: 'Gracias, Pedro.' },
+        { speaker: 'Pedro', en: 'This is my wife, Elena.', es: 'Esta es mi esposa, Elena.' },
+        { speaker: 'Guest', en: 'Nice to meet you, Elena.', es: 'Encantado de conocerte, Elena.' },
+        { speaker: 'Pedro', en: 'And this is my son, Diego. He is in 5th grade.', es: 'Y este es mi hijo, Diego. Está en quinto grado.' },
+        { speaker: 'Guest', en: 'Hello Diego! You are a good boy.', es: '¡Hola Diego! Eres un buen chico.' },
+        { speaker: 'Pedro', en: 'My mother also lives with us. She is in the other room.', es: 'Mi madre también vive con nosotros. Está en la otra habitación.' },
+      ]
+    },
+  ],
+  exercises: [
+    {
+      type: 'Translate to Spanish',
+      questions: [
+        { q: 'My family is big.', a: 'Mi familia es grande.' },
+        { q: 'My father is a teacher.', a: 'Mi padre es maestro.' },
+        { q: 'I have two brothers.', a: 'Tengo dos hermanos.' },
+        { q: 'My daughter goes to school.', a: 'Mi hija va a la escuela.' },
+        { q: 'My neighbors are nice.', a: 'Mis vecinos son amables.' },
+        { q: 'I love my family.', a: 'Amo a mi familia.' },
+        { q: 'My mother cooks well.', a: 'Mi madre cocina bien.' },
+        { q: 'We live in New York.', a: 'Vivimos en Nueva York.' },
+      ]
+    },
+    {
+      type: 'Fill in the Blanks',
+      questions: [
+        { q: 'Mi ___ es doctor.', hint: 'father', a: 'padre' },
+        { q: 'Tengo dos ___.', hint: 'children', a: 'hijos' },
+        { q: 'Mi ___ cocina muy bien.', hint: 'mother', a: 'madre' },
+        { q: 'Esta es mi ___, Elena.', hint: 'wife', a: 'esposa' },
+        { q: 'Mi ___ está en la escuela.', hint: 'son', a: 'hijo' },
+        { q: 'Ella es mi mejor ___.', hint: 'friend (female)', a: 'amiga' },
+        { q: 'Mi ___ vive en Barcelona.', hint: 'uncle', a: 'tío' },
+        { q: '___ en Madrid.', hint: 'I live', a: 'Vivo' },
+      ]
+    },
+  ],
+  speaking: [
+    { en: 'My name is ___. I have a ___ family.', es: 'Me llamo ___. Tengo una familia ___.' },
+    { en: 'My father is a ___. My mother is a ___.', es: 'Mi padre es ___. Mi madre es ___.' },
+    { en: 'I have ___ brothers and ___ sisters.', es: 'Tengo ___ hermanos y ___ hermanas.' },
+    { en: 'My son is ___ years old. My daughter is ___ years old.', es: 'Mi hijo tiene ___ años. Mi hija tiene ___ años.' },
+    { en: 'I love my family very much.', es: 'Amo mucho a mi familia.' },
+  ],
+  challenge: 'Say 5 sentences about your family in Spanish:\n1. How big is your family? (Tengo una familia...)\n2. Describe your parents (Mi padre/madre es...)\n3. Talk about siblings (Tengo... hermanos/hermanas)\n4. Talk about children (Mi hijo/hija tiene... años)\n5. Where does your family live? (Vivimos en...)',
+};
+
+// ===== DAY 3 =====
+COURSE[3] = {
+  day: 3, titleEn: 'Numbers & Counting 1–100', titleEs: 'Números y Contar',
+  goal: 'After today you will be able to count from 1 to 100 in Spanish and use numbers in everyday situations.',
+  words: [
+    { en: 'One', es: 'Uno', pron: 'OO-noh', ex: [{ en: 'I have one brother.', es: 'Tengo un hermano.' }, { en: 'Give me one glass of water.', es: 'Dame un vaso de agua.' }]},
+    { en: 'Two', es: 'Dos', pron: 'dohs', ex: [{ en: 'I have two children.', es: 'Tengo dos hijos.' }, { en: 'Two cups of coffee, please.', es: 'Dos tazas de café, por favor.' }]},
+    { en: 'Three', es: 'Tres', pron: 'trehs', ex: [{ en: 'There are three rooms in my house.', es: 'Hay tres habitaciones en mi casa.' }, { en: 'I need three tickets.', es: 'Necesito tres boletos.' }]},
+    { en: 'Four', es: 'Cuatro', pron: 'KWAH-troh', ex: [{ en: 'We are four people.', es: 'Somos cuatro personas.' }, { en: 'The train arrives at four o\'clock.', es: 'El tren llega a las cuatro.' }]},
+    { en: 'Five', es: 'Cinco', pron: 'SEEN-koh', ex: [{ en: 'My son is five years old.', es: 'Mi hijo tiene cinco años.' }, { en: 'Give me five minutes.', es: 'Dame cinco minutos.' }]},
+    { en: 'Ten', es: 'Diez', pron: 'dee-EHS', ex: [{ en: 'I have ten dollars.', es: 'Tengo diez dólares.' }, { en: 'She is ten years old.', es: 'Ella tiene diez años.' }]},
+    { en: 'Twenty', es: 'Veinte', pron: 'VAYN-teh', ex: [{ en: 'This costs twenty dollars.', es: 'Esto cuesta veinte dólares.' }, { en: 'I waited twenty minutes.', es: 'Esperé veinte minutos.' }]},
+    { en: 'Fifty', es: 'Cincuenta', pron: 'seen-KWEHN-tah', ex: [{ en: 'My father is fifty years old.', es: 'Mi padre tiene cincuenta años.' }, { en: 'Fifty people came to the party.', es: 'Cincuenta personas vinieron a la fiesta.' }]},
+    { en: 'Hundred', es: 'Cien', pron: 'see-EHN', ex: [{ en: 'I need one hundred dollars.', es: 'Necesito cien dólares.' }, { en: 'There are one hundred students.', es: 'Hay cien estudiantes.' }]},
+    { en: 'Thousand', es: 'Mil', pron: 'meel', ex: [{ en: 'This phone costs one thousand dollars.', es: 'Este teléfono cuesta mil dólares.' }, { en: 'One thousand people live here.', es: 'Mil personas viven aquí.' }]},
+    { en: 'How many', es: 'Cuántos / Cuántas', pron: 'KWAHN-tohs / KWAHN-tahs', ex: [{ en: 'How many brothers do you have?', es: '¿Cuántos hermanos tienes?' }, { en: 'How many people are coming?', es: '¿Cuántas personas vienen?' }]},
+    { en: 'How much', es: 'Cuánto / Cuánta', pron: 'KWAHN-toh / KWAHN-tah', ex: [{ en: 'How much does this cost?', es: '¿Cuánto cuesta esto?' }, { en: 'How much water do you need?', es: '¿Cuánta agua necesitas?' }]},
+    { en: 'To count', es: 'Contar', pron: 'kohn-TAR', ex: [{ en: 'Can you count to ten?', es: '¿Puedes contar hasta diez?' }, { en: 'Please count the money.', es: 'Por favor, cuenta el dinero.' }]},
+    { en: 'Number', es: 'Número', pron: 'NOO-meh-roh', ex: [{ en: 'What is your phone number?', es: '¿Cuál es tu número de teléfono?' }, { en: 'Write the number here.', es: 'Escribe el número aquí.' }]},
+    { en: 'First', es: 'Primero / Primera', pron: 'pree-MEH-roh', ex: [{ en: 'This is my first day.', es: 'Este es mi primer día.' }, { en: 'First, let us eat.', es: 'Primero, vamos a comer.' }]},
+    { en: 'Second', es: 'Segundo / Segunda', pron: 'seh-GOON-doh', ex: [{ en: 'This is the second floor.', es: 'Este es el segundo piso.' }, { en: 'Wait one second.', es: 'Espera un segundo.' }]},
+    { en: 'Last', es: 'Último / Última', pron: 'OOL-tee-moh', ex: [{ en: 'This is the last bus.', es: 'Este es el último autobús.' }, { en: 'Last month I went to Spain.', es: 'El mes pasado fui a España.' }]},
+    { en: 'Half', es: 'Medio / Mitad', pron: 'MEH-dee-oh / mee-TAHD', ex: [{ en: 'Give me half a kilo.', es: 'Dame medio kilo.' }, { en: 'It is half past two.', es: 'Son las dos y media.' }]},
+    { en: 'Zero', es: 'Cero', pron: 'SEH-roh', ex: [{ en: 'The score is zero.', es: 'El marcador está en cero.' }, { en: 'Start from zero.', es: 'Empieza desde cero.' }]},
+    { en: 'Total', es: 'Total', pron: 'toh-TAHL', ex: [{ en: 'What is the total?', es: '¿Cuál es el total?' }, { en: 'The total cost is five hundred dollars.', es: 'El costo total es quinientos dólares.' }]},
+  ],
+  patterns: [
+    {
+      en: 'I have ___ ___.',
+      es: 'Tengo ___ ___.',
+      grammar: '"Tengo" (I have) comes from "tener." In Spanish, age uses "tener" not "ser": "Tengo 30 años" = I am 30 years old (literally: I have 30 years).',
+      examples: [
+        { en: 'I have two phones.', es: 'Tengo dos teléfonos.' },
+        { en: 'I have five hundred dollars.', es: 'Tengo quinientos dólares.' },
+        { en: 'I have three books.', es: 'Tengo tres libros.' },
+        { en: 'I am 30 years old.', es: 'Tengo treinta años.' },
+      ]
+    },
+    {
+      en: 'This costs ___.',
+      es: 'Esto cuesta ___.',
+      grammar: '"Cuesta" is from the verb "costar" (to cost). For plural items use "cuestan": "Los zapatos cuestan cien dólares" (The shoes cost one hundred dollars).',
+      examples: [
+        { en: 'This costs fifty dollars.', es: 'Esto cuesta cincuenta dólares.' },
+        { en: 'This costs two hundred dollars.', es: 'Esto cuesta doscientos dólares.' },
+        { en: 'How much does this cost?', es: '¿Cuánto cuesta esto?' },
+      ]
+    },
+  ],
+  conversations: [
+    {
+      title: 'At a Shop — En una tienda',
+      lines: [
+        { speaker: 'Customer', en: 'How much does this cost?', es: '¿Cuánto cuesta esto?' },
+        { speaker: 'Clerk', en: 'This costs twenty dollars.', es: 'Esto cuesta veinte dólares.' },
+        { speaker: 'Customer', en: 'That is too much! Fifteen?', es: '¡Es demasiado! ¿Quince?' },
+        { speaker: 'Clerk', en: 'OK, eighteen. Final price.', es: 'Bueno, dieciocho. Precio final.' },
+        { speaker: 'Customer', en: 'OK. Here is twenty. Give me two back.', es: 'Bueno. Aquí tienes veinte. Dame dos de cambio.' },
+      ]
+    },
+    {
+      title: 'Asking for a Phone Number — Pidiendo un número de teléfono',
+      lines: [
+        { speaker: 'Pablo', en: 'What is your phone number?', es: '¿Cuál es tu número de teléfono?' },
+        { speaker: 'Rosa', en: 'My number is five, five, five, one, two, three, four.', es: 'Mi número es cinco, cinco, cinco, uno, dos, tres, cuatro.' },
+        { speaker: 'Pablo', en: 'Can you say that again, please?', es: '¿Puedes repetirlo, por favor?' },
+        { speaker: 'Rosa', en: 'Five, five, five, one, two, three, four.', es: 'Cinco, cinco, cinco, uno, dos, tres, cuatro.' },
+        { speaker: 'Pablo', en: 'Thank you!', es: '¡Gracias!' },
+      ]
+    },
+  ],
+  exercises: [
+    {
+      type: 'Write in Spanish',
+      questions: [
+        { q: '15 (fifteen)', a: 'Quince' },
+        { q: '30 (thirty)', a: 'Treinta' },
+        { q: '45 (forty-five)', a: 'Cuarenta y cinco' },
+        { q: '72 (seventy-two)', a: 'Setenta y dos' },
+        { q: '99 (ninety-nine)', a: 'Noventa y nueve' },
+        { q: '100 (one hundred)', a: 'Cien' },
+        { q: '250 (two hundred fifty)', a: 'Doscientos cincuenta' },
+        { q: '1000 (one thousand)', a: 'Mil' },
+      ]
+    },
+    {
+      type: 'Translate to Spanish',
+      questions: [
+        { q: 'How much does this cost?', a: '¿Cuánto cuesta esto?' },
+        { q: 'I have five hundred dollars.', a: 'Tengo quinientos dólares.' },
+        { q: 'What is your phone number?', a: '¿Cuál es tu número de teléfono?' },
+        { q: 'What is the total?', a: '¿Cuál es el total?' },
+        { q: 'This is my first day.', a: 'Este es mi primer día.' },
+        { q: 'Give me half a kilo of sugar.', a: 'Dame medio kilo de azúcar.' },
+      ]
+    },
+  ],
+  speaking: [
+    { en: 'One, two, three, four, five, six, seven, eight, nine, ten.', es: 'Uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez.' },
+    { en: 'Eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.', es: 'Once, doce, trece, catorce, quince, dieciséis, diecisiete, dieciocho, diecinueve, veinte.' },
+    { en: 'Ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred.', es: 'Diez, veinte, treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, cien.' },
+    { en: 'My phone number is ___.', es: 'Mi número de teléfono es ___.' },
+    { en: 'I am ___ years old.', es: 'Tengo ___ años.' },
+  ],
+  challenge: 'Answer these questions in Spanish:\n1. How old are you? (Tengo ___ años)\n2. How many rooms in your house? (Mi casa tiene ___ habitaciones)\n3. What is your phone number? (Mi número de teléfono es...)\n4. Say the price of something (Esto cuesta ___ dólares)\n5. Count from one to twenty out loud',
+};
+
+// ===== DAY 4 =====
+COURSE[4] = {
+  day: 4, titleEn: 'Days, Months & Time', titleEs: 'Días, Meses y Hora',
+  goal: 'After today you will be able to tell time, name the days of the week, and months of the year in Spanish.',
+  words: [
+    { en: 'Today', es: 'Hoy', pron: 'oy', ex: [{ en: 'Today is Monday.', es: 'Hoy es lunes.' }, { en: 'What is today\'s date?', es: '¿Cuál es la fecha de hoy?' }]},
+    { en: 'Tomorrow', es: 'Mañana', pron: 'mah-NYAH-nah', ex: [{ en: 'I will come tomorrow.', es: 'Vendré mañana.' }, { en: 'Tomorrow is a holiday.', es: 'Mañana es día festivo.' }]},
+    { en: 'Yesterday', es: 'Ayer', pron: 'ah-YEHR', ex: [{ en: 'Yesterday was Sunday.', es: 'Ayer fue domingo.' }, { en: 'I went to the store yesterday.', es: 'Fui a la tienda ayer.' }]},
+    { en: 'Morning', es: 'Mañana', pron: 'mah-NYAH-nah', ex: [{ en: 'I wake up early in the morning.', es: 'Me despierto temprano por la mañana.' }, { en: 'Good morning!', es: '¡Buenos días!' }]},
+    { en: 'Afternoon', es: 'Tarde', pron: 'TAR-deh', ex: [{ en: 'I eat lunch in the afternoon.', es: 'Almuerzo por la tarde.' }, { en: 'The meeting is in the afternoon.', es: 'La reunión es por la tarde.' }]},
+    { en: 'Evening / Night', es: 'Noche', pron: 'NOH-cheh', ex: [{ en: 'I go for a walk in the evening.', es: 'Salgo a caminar por la noche.' }, { en: 'Good night!', es: '¡Buenas noches!' }]},
+    { en: 'Day', es: 'Día', pron: 'DEE-ah', ex: [{ en: 'What day is today?', es: '¿Qué día es hoy?' }, { en: 'Have a good day!', es: '¡Que tengas un buen día!' }]},
+    { en: 'Week', es: 'Semana', pron: 'seh-MAH-nah', ex: [{ en: 'There are seven days in a week.', es: 'Hay siete días en una semana.' }, { en: 'See you next week.', es: 'Nos vemos la próxima semana.' }]},
+    { en: 'Month', es: 'Mes', pron: 'mehs', ex: [{ en: 'This month is January.', es: 'Este mes es enero.' }, { en: 'I will come next month.', es: 'Vendré el próximo mes.' }]},
+    { en: 'Year', es: 'Año', pron: 'AH-nyoh', ex: [{ en: 'Happy New Year!', es: '¡Feliz Año Nuevo!' }, { en: 'I am thirty years old.', es: 'Tengo treinta años.' }]},
+    { en: 'Monday', es: 'Lunes', pron: 'LOO-nehs', ex: [{ en: 'Monday is the first workday.', es: 'El lunes es el primer día laboral.' }, { en: 'I go to the office on Monday.', es: 'Voy a la oficina el lunes.' }]},
+    { en: 'Tuesday', es: 'Martes', pron: 'MAR-tehs', ex: [{ en: 'I have class on Tuesday.', es: 'Tengo clase el martes.' }, { en: 'See you on Tuesday.', es: 'Nos vemos el martes.' }]},
+    { en: 'Sunday', es: 'Domingo', pron: 'doh-MEEN-goh', ex: [{ en: 'Sunday is a day of rest.', es: 'El domingo es día de descanso.' }, { en: 'I rest on Sunday.', es: 'Descanso el domingo.' }]},
+    { en: 'Hour', es: 'Hora', pron: 'OH-rah', ex: [{ en: 'I will come in one hour.', es: 'Vendré en una hora.' }, { en: 'The trip takes two hours.', es: 'El viaje toma dos horas.' }]},
+    { en: 'Minute', es: 'Minuto', pron: 'mee-NOO-toh', ex: [{ en: 'Wait five minutes.', es: 'Espera cinco minutos.' }, { en: 'I need ten minutes.', es: 'Necesito diez minutos.' }]},
+    { en: 'Clock / Watch', es: 'Reloj', pron: 'reh-LOHH', ex: [{ en: 'What time is it?', es: '¿Qué hora es?' }, { en: 'Look at the clock.', es: 'Mira el reloj.' }]},
+    { en: 'Early', es: 'Temprano', pron: 'tehm-PRAH-noh', ex: [{ en: 'I wake up early.', es: 'Me despierto temprano.' }, { en: 'You are early today.', es: 'Llegas temprano hoy.' }]},
+    { en: 'Late', es: 'Tarde', pron: 'TAR-deh', ex: [{ en: 'Sorry, I am late.', es: 'Lo siento, llego tarde.' }, { en: 'Don\'t be late.', es: 'No llegues tarde.' }]},
+    { en: 'Now', es: 'Ahora', pron: 'ah-OH-rah', ex: [{ en: 'I am busy now.', es: 'Estoy ocupado ahora.' }, { en: 'Come now!', es: '¡Ven ahora!' }]},
+    { en: 'Later', es: 'Después / Luego', pron: 'dehs-PWEHS / LWEH-goh', ex: [{ en: 'I will call you later.', es: 'Te llamaré después.' }, { en: 'See you later!', es: '¡Hasta luego!' }]},
+  ],
+  patterns: [
+    {
+      en: 'It is ___ o\'clock.',
+      es: 'Son las ___. / Es la una.',
+      grammar: 'For 1 o\'clock use "Es la una" (singular). For all other hours use "Son las ___" (plural). "Y media" = half past. "Y cuarto" = quarter past. "Menos cuarto" = quarter to.',
+      examples: [
+        { en: 'It is three o\'clock.', es: 'Son las tres.' },
+        { en: 'It is ten in the morning.', es: 'Son las diez de la mañana.' },
+        { en: 'It is one o\'clock.', es: 'Es la una.' },
+        { en: 'It is half past five.', es: 'Son las cinco y media.' },
+      ]
+    },
+    {
+      en: 'I go to ___ on ___.',
+      es: 'Voy a ___ el ___.',
+      grammar: 'Days of the week use "el" (singular) or "los" (plural/habitual): "el lunes" = on Monday, "los lunes" = on Mondays. Days are NOT capitalized in Spanish.',
+      examples: [
+        { en: 'I go to the office on Monday.', es: 'Voy a la oficina el lunes.' },
+        { en: 'I go to church on Sunday.', es: 'Voy a la iglesia el domingo.' },
+        { en: 'I go to the gym on Wednesdays.', es: 'Voy al gimnasio los miércoles.' },
+      ]
+    },
+  ],
+  conversations: [
+    {
+      title: 'Asking the Time — Preguntando la hora',
+      lines: [
+        { speaker: 'Elena', en: 'Excuse me, what time is it?', es: 'Perdón, ¿qué hora es?' },
+        { speaker: 'Man', en: 'It is half past three.', es: 'Son las tres y media.' },
+        { speaker: 'Elena', en: 'Thank you! I am late for my meeting.', es: '¡Gracias! Llego tarde a mi reunión.' },
+        { speaker: 'Man', en: 'No problem. Have a good day!', es: 'No hay problema. ¡Que tengas un buen día!' },
+      ]
+    },
+    {
+      title: 'Making Plans — Haciendo planes',
+      lines: [
+        { speaker: 'Isabel', en: 'What day is today?', es: '¿Qué día es hoy?' },
+        { speaker: 'Carmen', en: 'Today is Wednesday.', es: 'Hoy es miércoles.' },
+        { speaker: 'Isabel', en: 'OK. I will come to your house on Saturday.', es: 'Bueno. Iré a tu casa el sábado.' },
+        { speaker: 'Carmen', en: 'What time will you come?', es: '¿A qué hora vendrás?' },
+        { speaker: 'Isabel', en: 'I will come at four in the afternoon.', es: 'Vendré a las cuatro de la tarde.' },
+        { speaker: 'Carmen', en: 'OK, see you on Saturday!', es: '¡Bueno, nos vemos el sábado!' },
+      ]
+    },
+  ],
+  exercises: [
+    {
+      type: 'Write the Days in Spanish',
+      questions: [
+        { q: 'Monday', a: 'Lunes' },
+        { q: 'Tuesday', a: 'Martes' },
+        { q: 'Wednesday', a: 'Miércoles' },
+        { q: 'Thursday', a: 'Jueves' },
+        { q: 'Friday', a: 'Viernes' },
+        { q: 'Saturday', a: 'Sábado' },
+        { q: 'Sunday', a: 'Domingo' },
+      ]
+    },
+    {
+      type: 'Translate to Spanish',
+      questions: [
+        { q: 'Today is Monday.', a: 'Hoy es lunes.' },
+        { q: 'What time is it?', a: '¿Qué hora es?' },
+        { q: 'I will come tomorrow.', a: 'Vendré mañana.' },
+        { q: 'I am late, sorry.', a: 'Llego tarde, lo siento.' },
+        { q: 'I wake up early in the morning.', a: 'Me despierto temprano por la mañana.' },
+        { q: 'See you later!', a: '¡Hasta luego!' },
+      ]
+    },
+  ],
+  speaking: [
+    { en: 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.', es: 'Lunes, martes, miércoles, jueves, viernes, sábado, domingo.' },
+    { en: 'January, February, March, April, May, June, July, August, September, October, November, December.', es: 'Enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre.' },
+    { en: 'Today is ___. Tomorrow is ___. Yesterday was ___.', es: 'Hoy es ___. Mañana es ___. Ayer fue ___.' },
+    { en: 'It is ___ o\'clock now.', es: 'Son las ___ ahora.' },
+    { en: 'I wake up at ___ in the morning.', es: 'Me despierto a las ___ de la mañana.' },
+  ],
+  challenge: 'Say 5 sentences about your day in Spanish:\n1. What day is today? (Hoy es...)\n2. What time is it now? (Son las...)\n3. What time do you wake up? (Me despierto a las...)\n4. What will you do tomorrow? (Mañana voy a...)\n5. What do you do on Saturdays? (Los sábados yo...)',
+};
+
+// ===== DAY 5 =====
+COURSE[5] = {
+  day: 5, titleEn: 'Colors & Descriptions', titleEs: 'Colores y Descripciones',
+  goal: 'After today you will be able to describe colors, sizes, and qualities of things in Spanish.',
+  words: [
+    { en: 'Red', es: 'Rojo / Roja', pron: 'RROH-hoh / RROH-hah', ex: [{ en: 'This flower is red.', es: 'Esta flor es roja.' }, { en: 'I like the color red.', es: 'Me gusta el color rojo.' }]},
+    { en: 'Blue', es: 'Azul', pron: 'ah-SOOL', ex: [{ en: 'The sky is blue.', es: 'El cielo es azul.' }, { en: 'Give me the blue shirt.', es: 'Dame la camisa azul.' }]},
+    { en: 'Green', es: 'Verde', pron: 'VEHR-deh', ex: [{ en: 'The trees are green.', es: 'Los árboles son verdes.' }, { en: 'I want the green bag.', es: 'Quiero la bolsa verde.' }]},
+    { en: 'Yellow', es: 'Amarillo / Amarilla', pron: 'ah-mah-REE-yoh', ex: [{ en: 'The sun is yellow.', es: 'El sol es amarillo.' }, { en: 'She is wearing a yellow dress.', es: 'Ella lleva un vestido amarillo.' }]},
+    { en: 'White', es: 'Blanco / Blanca', pron: 'BLAHN-koh / BLAHN-kah', ex: [{ en: 'The wall is white.', es: 'La pared es blanca.' }, { en: 'He is wearing a white shirt.', es: 'Lleva una camisa blanca.' }]},
+    { en: 'Black', es: 'Negro / Negra', pron: 'NEH-groh / NEH-grah', ex: [{ en: 'My car is black.', es: 'Mi carro es negro.' }, { en: 'She has black hair.', es: 'Ella tiene el pelo negro.' }]},
+    { en: 'Pink', es: 'Rosa / Rosado', pron: 'RROH-sah / rroh-SAH-doh', ex: [{ en: 'The rose is pink.', es: 'La rosa es rosada.' }, { en: 'My daughter likes pink.', es: 'A mi hija le gusta el rosa.' }]},
+    { en: 'Orange', es: 'Naranja / Anaranjado', pron: 'nah-RAHN-hah', ex: [{ en: 'I ate an orange.', es: 'Comí una naranja.' }, { en: 'The sunset is orange.', es: 'El atardecer es anaranjado.' }]},
+    { en: 'Big', es: 'Grande', pron: 'GRAHN-deh', ex: [{ en: 'This house is very big.', es: 'Esta casa es muy grande.' }, { en: 'I need a big bag.', es: 'Necesito una bolsa grande.' }]},
+    { en: 'Small', es: 'Pequeño / Pequeña', pron: 'peh-KEH-nyoh', ex: [{ en: 'This room is small.', es: 'Esta habitación es pequeña.' }, { en: 'Give me a small size.', es: 'Dame una talla pequeña.' }]},
+    { en: 'Long', es: 'Largo / Larga', pron: 'LAR-goh', ex: [{ en: 'This road is very long.', es: 'Este camino es muy largo.' }, { en: 'She has long hair.', es: 'Ella tiene el pelo largo.' }]},
+    { en: 'Short (height)', es: 'Bajo / Baja', pron: 'BAH-hoh', ex: [{ en: 'The boy is short.', es: 'El chico es bajo.' }, { en: 'I want a short break.', es: 'Quiero un descanso corto.' }]},
+    { en: 'New', es: 'Nuevo / Nueva', pron: 'NWEH-voh', ex: [{ en: 'I bought a new phone.', es: 'Compré un teléfono nuevo.' }, { en: 'This is a new store.', es: 'Esta es una tienda nueva.' }]},
+    { en: 'Old (thing)', es: 'Viejo / Antiguo', pron: 'vee-EH-hoh / ahn-TEE-gwoh', ex: [{ en: 'This is an old building.', es: 'Este es un edificio antiguo.' }, { en: 'My grandfather is old.', es: 'Mi abuelo es viejo.' }]},
+    { en: 'Beautiful', es: 'Hermoso / Bonito', pron: 'ehr-MOH-soh / boh-NEE-toh', ex: [{ en: 'This place is very beautiful.', es: 'Este lugar es muy hermoso.' }, { en: 'What a beautiful flower!', es: '¡Qué flor tan bonita!' }]},
+    { en: 'Clean', es: 'Limpio / Limpia', pron: 'LEEM-pee-oh', ex: [{ en: 'This room is very clean.', es: 'Esta habitación está muy limpia.' }, { en: 'Please keep it clean.', es: 'Por favor, manténlo limpio.' }]},
+    { en: 'Dirty', es: 'Sucio / Sucia', pron: 'SOO-see-oh', ex: [{ en: 'The street is very dirty.', es: 'La calle está muy sucia.' }, { en: 'Your clothes are dirty.', es: 'Tu ropa está sucia.' }]},
+    { en: 'Good', es: 'Bueno / Buena', pron: 'BWEH-noh', ex: [{ en: 'This food is very good.', es: 'Esta comida es muy buena.' }, { en: 'You are a good person.', es: 'Eres una buena persona.' }]},
+    { en: 'Bad', es: 'Malo / Mala', pron: 'MAH-loh', ex: [{ en: 'The weather is bad today.', es: 'El clima está malo hoy.' }, { en: 'This is a bad idea.', es: 'Esta es una mala idea.' }]},
+    { en: 'Color', es: 'Color', pron: 'koh-LOHR', ex: [{ en: 'What color do you like?', es: '¿Qué color te gusta?' }, { en: 'This color is nice.', es: 'Este color es bonito.' }]},
+  ],
+  patterns: [
+    {
+      en: 'This is a ___ ___.',
+      es: 'Esto es un/una ___ ___.',
+      grammar: 'In Spanish, adjectives usually come AFTER the noun: "una casa grande" (a big house), not "una grande casa." Also, adjectives must agree in gender: "rojo" (masc.) vs "roja" (fem.).',
+      examples: [
+        { en: 'This is a big house.', es: 'Esta es una casa grande.' },
+        { en: 'This is a red flower.', es: 'Esta es una flor roja.' },
+        { en: 'This is a new phone.', es: 'Este es un teléfono nuevo.' },
+        { en: 'This is a beautiful place.', es: 'Este es un lugar hermoso.' },
+        { en: 'This is a clean room.', es: 'Esta es una habitación limpia.' },
+      ]
+    },
+    {
+      en: '___ is very ___.',
+      es: '___ es muy ___.',
+      grammar: '"Muy" means "very." It is placed before the adjective: "muy grande" (very big), "muy bonito" (very pretty). Never add "-s" to "muy" — it does not change.',
+      examples: [
+        { en: 'The sky is very blue.', es: 'El cielo es muy azul.' },
+        { en: 'This bag is very big.', es: 'Esta bolsa es muy grande.' },
+        { en: 'My house is very small.', es: 'Mi casa es muy pequeña.' },
+        { en: 'The food is very good.', es: 'La comida es muy buena.' },
+      ]
+    },
+  ],
+  conversations: [
+    {
+      title: 'At a Clothes Store — En una tienda de ropa',
+      lines: [
+        { speaker: 'Customer', en: 'I want a blue shirt.', es: 'Quiero una camisa azul.' },
+        { speaker: 'Clerk', en: 'What size? Big, medium, or small?', es: '¿Qué talla? ¿Grande, mediana o pequeña?' },
+        { speaker: 'Customer', en: 'Medium. Do you have it in green also?', es: 'Mediana. ¿La tiene en verde también?' },
+        { speaker: 'Clerk', en: 'Yes, we have green, blue, and white.', es: 'Sí, tenemos verde, azul y blanca.' },
+        { speaker: 'Customer', en: 'Show me the green one. It is very beautiful!', es: 'Muéstreme la verde. ¡Es muy bonita!' },
+        { speaker: 'Clerk', en: 'This is a new design. Very good quality.', es: 'Este es un diseño nuevo. Muy buena calidad.' },
+      ]
+    },
+    {
+      title: 'Describing Your House — Describiendo tu casa',
+      lines: [
+        { speaker: 'Ana', en: 'Your house is very beautiful!', es: '¡Tu casa es muy bonita!' },
+        { speaker: 'Luis', en: 'Thank you! It is small but clean.', es: '¡Gracias! Es pequeña pero limpia.' },
+        { speaker: 'Ana', en: 'I like the white walls. And the garden is green and big.', es: 'Me gustan las paredes blancas. Y el jardín es verde y grande.' },
+        { speaker: 'Luis', en: 'Yes, we have new furniture too.', es: 'Sí, también tenemos muebles nuevos.' },
+      ]
+    },
+  ],
+  exercises: [
+    {
+      type: 'Fill in the Blanks',
+      questions: [
+        { q: 'El cielo es ___.', hint: 'blue', a: 'azul' },
+        { q: 'Esta casa es muy ___.', hint: 'big', a: 'grande' },
+        { q: 'La rosa es ___.', hint: 'pink', a: 'rosada' },
+        { q: 'Compré un teléfono ___.', hint: 'new', a: 'nuevo' },
+        { q: 'Esta habitación está muy ___.', hint: 'clean', a: 'limpia' },
+        { q: 'Ella tiene el pelo ___.', hint: 'long', a: 'largo' },
+        { q: 'La calle está ___.', hint: 'dirty', a: 'sucia' },
+        { q: '¿Qué ___ te gusta?', hint: 'color', a: 'color' },
+      ]
+    },
+    {
+      type: 'Translate to Spanish',
+      questions: [
+        { q: 'This flower is red.', a: 'Esta flor es roja.' },
+        { q: 'My car is black.', a: 'Mi carro es negro.' },
+        { q: 'This place is very beautiful.', a: 'Este lugar es muy hermoso.' },
+        { q: 'I need a small size.', a: 'Necesito una talla pequeña.' },
+        { q: 'What color do you like?', a: '¿Qué color te gusta?' },
+        { q: 'The weather is bad today.', a: 'El clima está malo hoy.' },
+      ]
+    },
+  ],
+  speaking: [
+    { en: 'Red, blue, green, yellow, white, black, pink, orange.', es: 'Rojo, azul, verde, amarillo, blanco, negro, rosa, naranja.' },
+    { en: 'This ___ is ___ (color). (Say 5 things around you)', es: 'Este/Esta ___ es ___.' },
+    { en: 'I like the color ___.', es: 'Me gusta el color ___.' },
+    { en: 'My house is ___ and ___.', es: 'Mi casa es ___ y ___.' },
+  ],
+  challenge: 'Describe 5 things in Spanish:\n1. What color are your clothes? (Llevo una camisa ___)\n2. Describe your house (Mi casa es...)\n3. Your favorite color (Mi color favorito es...)\n4. Something beautiful (...es muy hermoso/bonita)\n5. Something new you have (Tengo un/una... nuevo/nueva)',
+};
+
+// ===== DAY 6 =====
+COURSE[6] = {
+  day: 6, titleEn: 'Food & Drinks', titleEs: 'Comida y Bebidas',
+  goal: 'After today you will be able to talk about food and drinks, order at a restaurant, and describe tastes in Spanish.',
+  words: [
+    { en: 'Water', es: 'Agua', pron: 'AH-gwah', ex: [{ en: 'Please give me water.', es: 'Deme agua, por favor.' }, { en: 'I am drinking water.', es: 'Estoy tomando agua.' }]},
+    { en: 'Tea', es: 'Té', pron: 'teh', ex: [{ en: 'Do you want tea?', es: '¿Quieres té?' }, { en: 'Two cups of tea, please.', es: 'Dos tazas de té, por favor.' }]},
+    { en: 'Coffee', es: 'Café', pron: 'kah-FEH', ex: [{ en: 'I drink coffee every morning.', es: 'Tomo café todas las mañanas.' }, { en: 'This coffee is very good.', es: 'Este café es muy bueno.' }]},
+    { en: 'Milk', es: 'Leche', pron: 'LEH-cheh', ex: [{ en: 'Children need milk every day.', es: 'Los niños necesitan leche todos los días.' }, { en: 'I want coffee with milk.', es: 'Quiero café con leche.' }]},
+    { en: 'Rice', es: 'Arroz', pron: 'ah-RROHS', ex: [{ en: 'I eat rice for lunch.', es: 'Como arroz para el almuerzo.' }, { en: 'Do you want more rice?', es: '¿Quieres más arroz?' }]},
+    { en: 'Bread', es: 'Pan', pron: 'pahn', ex: [{ en: 'I eat bread for breakfast.', es: 'Como pan para el desayuno.' }, { en: 'Please pass me the bread.', es: 'Por favor, pásame el pan.' }]},
+    { en: 'Vegetable', es: 'Verdura / Vegetal', pron: 'vehr-DOO-rah', ex: [{ en: 'Eat your vegetables.', es: 'Come tus verduras.' }, { en: 'I bought fresh vegetables.', es: 'Compré verduras frescas.' }]},
+    { en: 'Fruit', es: 'Fruta', pron: 'FROO-tah', ex: [{ en: 'I eat fruit every day.', es: 'Como fruta todos los días.' }, { en: 'Mango is my favorite fruit.', es: 'El mango es mi fruta favorita.' }]},
+    { en: 'Egg', es: 'Huevo', pron: 'WEH-voh', ex: [{ en: 'I had two eggs for breakfast.', es: 'Desayuné dos huevos.' }, { en: 'Do you eat eggs?', es: '¿Comes huevos?' }]},
+    { en: 'Sugar', es: 'Azúcar', pron: 'ah-SOO-kar', ex: [{ en: 'Less sugar in my coffee, please.', es: 'Menos azúcar en mi café, por favor.' }, { en: 'Too much sugar is bad for you.', es: 'Demasiada azúcar es mala para ti.' }]},
+    { en: 'Hungry', es: 'Hambriento / Tener hambre', pron: 'ahm-bree-EHN-toh', ex: [{ en: 'I am very hungry.', es: 'Tengo mucha hambre.' }, { en: 'Are you hungry?', es: '¿Tienes hambre?' }]},
+    { en: 'Thirsty', es: 'Sediento / Tener sed', pron: 'seh-dee-EHN-toh', ex: [{ en: 'I am thirsty.', es: 'Tengo sed.' }, { en: 'The children are thirsty.', es: 'Los niños tienen sed.' }]},
+    { en: 'To eat', es: 'Comer', pron: 'koh-MEHR', ex: [{ en: 'What do you want to eat?', es: '¿Qué quieres comer?' }, { en: 'I eat lunch at one o\'clock.', es: 'Como el almuerzo a la una.' }]},
+    { en: 'To drink', es: 'Beber / Tomar', pron: 'beh-BEHR / toh-MAR', ex: [{ en: 'What do you want to drink?', es: '¿Qué quieres tomar?' }, { en: 'I drink a lot of water.', es: 'Tomo mucha agua.' }]},
+    { en: 'To cook', es: 'Cocinar', pron: 'koh-see-NAR', ex: [{ en: 'My mother cooks very well.', es: 'Mi madre cocina muy bien.' }, { en: 'I am learning to cook.', es: 'Estoy aprendiendo a cocinar.' }]},
+    { en: 'Hot', es: 'Caliente', pron: 'kah-lee-EHN-teh', ex: [{ en: 'The coffee is very hot.', es: 'El café está muy caliente.' }, { en: 'I want hot food.', es: 'Quiero comida caliente.' }]},
+    { en: 'Cold', es: 'Frío / Fría', pron: 'FREE-oh', ex: [{ en: 'Give me cold water.', es: 'Dame agua fría.' }, { en: 'The weather is cold today.', es: 'El clima está frío hoy.' }]},
+    { en: 'Sweet', es: 'Dulce', pron: 'DOOL-seh', ex: [{ en: 'This mango is very sweet.', es: 'Este mango es muy dulce.' }, { en: 'I don\'t like sweet food.', es: 'No me gusta la comida dulce.' }]},
+    { en: 'Spicy', es: 'Picante', pron: 'pee-KAHN-teh', ex: [{ en: 'This sauce is too spicy.', es: 'Esta salsa está muy picante.' }, { en: 'I like spicy food.', es: 'Me gusta la comida picante.' }]},
+    { en: 'Delicious', es: 'Delicioso / Rico', pron: 'deh-lee-see-OH-soh / RREE-koh', ex: [{ en: 'The food is delicious!', es: '¡La comida está deliciosa!' }, { en: 'Your cooking is delicious.', es: 'Tu comida está muy rica.' }]},
+  ],
+  patterns: [
+    {
+      en: 'I want ___.',
+      es: 'Quiero ___.',
+      grammar: '"Quiero" comes from "querer" (to want). In restaurants, you can also say "Me gustaría..." (I would like...) which is more polite. "Quisiera" is another polite form.',
+      examples: [
+        { en: 'I want coffee.', es: 'Quiero café.' },
+        { en: 'I want cold water.', es: 'Quiero agua fría.' },
+        { en: 'I would like the chicken.', es: 'Me gustaría el pollo.' },
+        { en: 'I want hot coffee.', es: 'Quiero café caliente.' },
+      ]
+    },
+    {
+      en: 'Do you like ___?',
+      es: '¿Te gusta ___?',
+      grammar: '"Gustar" works differently from English. Literally it means "to please." So "¿Te gusta el café?" = "Does coffee please you?" For plural things: "¿Te gustan las frutas?" (Do you like fruits?)',
+      examples: [
+        { en: 'Do you like coffee or tea?', es: '¿Te gusta el café o el té?' },
+        { en: 'Do you like spicy food?', es: '¿Te gusta la comida picante?' },
+        { en: 'Do you like mangoes?', es: '¿Te gustan los mangos?' },
+        { en: 'I like sweet food.', es: 'Me gusta la comida dulce.' },
+      ]
+    },
+  ],
+  conversations: [
+    {
+      title: 'Ordering Food — Pidiendo comida',
+      lines: [
+        { speaker: 'Waiter', en: 'Welcome! What would you like to eat?', es: '¡Bienvenido! ¿Qué desea comer?' },
+        { speaker: 'Ana', en: 'I want rice, beans, and a salad.', es: 'Quiero arroz, frijoles y una ensalada.' },
+        { speaker: 'Waiter', en: 'OK. What would you like to drink?', es: 'Bien. ¿Qué desea tomar?' },
+        { speaker: 'Ana', en: 'One glass of cold water, please.', es: 'Un vaso de agua fría, por favor.' },
+        { speaker: 'Waiter', en: 'Would you like anything else?', es: '¿Desea algo más?' },
+        { speaker: 'Ana', en: 'No, that is enough. Thank you.', es: 'No, con eso es suficiente. Gracias.' },
+      ]
+    },
+    {
+      title: 'Guest at Home — Invitado en casa',
+      lines: [
+        { speaker: 'Host', en: 'Please come in! Sit down. Would you like coffee or tea?', es: '¡Pasa, por favor! Siéntate. ¿Quieres café o té?' },
+        { speaker: 'Guest', en: 'Coffee, please. With less sugar.', es: 'Café, por favor. Con menos azúcar.' },
+        { speaker: 'Host', en: 'OK. Are you hungry? I will make some snacks.', es: 'Bien. ¿Tienes hambre? Voy a preparar algo de comer.' },
+        { speaker: 'Guest', en: 'No, just coffee is fine. Thank you.', es: 'No, solo el café está bien. Gracias.' },
+        { speaker: 'Host', en: 'Here is your coffee. It is hot, be careful.', es: 'Aquí está tu café. Está caliente, ten cuidado.' },
+        { speaker: 'Guest', en: 'Thank you! The coffee is very delicious.', es: '¡Gracias! El café está muy rico.' },
+      ]
+    },
+  ],
+  exercises: [
+    {
+      type: 'Translate to Spanish',
+      questions: [
+        { q: 'I am very hungry.', a: 'Tengo mucha hambre.' },
+        { q: 'I want cold water.', a: 'Quiero agua fría.' },
+        { q: 'The food is very delicious.', a: 'La comida está muy deliciosa.' },
+        { q: 'Do you want coffee?', a: '¿Quieres café?' },
+        { q: 'My mother cooks very well.', a: 'Mi madre cocina muy bien.' },
+        { q: 'This sauce is too spicy.', a: 'Esta salsa está muy picante.' },
+        { q: 'I am thirsty.', a: 'Tengo sed.' },
+        { q: 'I don\'t like sweet food.', a: 'No me gusta la comida dulce.' },
+      ]
+    },
+    {
+      type: 'Fill in the Blanks',
+      questions: [
+        { q: 'Tengo mucha ___. Quiero comer.', hint: 'hungry', a: 'hambre' },
+        { q: 'Dame ___, por favor.', hint: 'water', a: 'agua' },
+        { q: 'El café está muy ___.', hint: 'hot', a: 'caliente' },
+        { q: 'Me gusta la comida ___.', hint: 'spicy', a: 'picante' },
+        { q: 'Este mango es muy ___.', hint: 'sweet', a: 'dulce' },
+        { q: 'Mi madre ___ muy bien.', hint: 'cooks', a: 'cocina' },
+      ]
+    },
+  ],
+  speaking: [
+    { en: 'I am hungry. I want to eat ___.', es: 'Tengo hambre. Quiero comer ___.' },
+    { en: 'I like ___ and ___. I don\'t like ___.', es: 'Me gusta ___ y ___. No me gusta ___.' },
+    { en: 'Two cups of coffee with less sugar, please.', es: 'Dos tazas de café con menos azúcar, por favor.' },
+    { en: 'The food is very delicious. Thank you.', es: 'La comida está muy rica. Gracias.' },
+  ],
+  challenge: 'Say 5 sentences about food and drink in Spanish:\n1. What food do you like? (Me gusta...)\n2. What don\'t you like? (No me gusta...)\n3. What did you have for breakfast? (Desayuné...)\n4. What does your family cook well? (Mi... cocina...)\n5. Offer someone coffee or tea (¿Quieres café o té?)',
+};
+
+// ===== DAY 7 (Revision) =====
+COURSE[7] = {
+  day: 7, titleEn: 'Week 1 — Revision & Mini Test', titleEs: 'Semana 1 — Repaso y Mini Examen',
+  goal: 'Today we will review everything from Week 1. No new words! Practice and test your knowledge.',
+  isRevision: true,
+  words: [],
+  patterns: [],
+  conversations: [
+    {
+      title: 'Full Conversation Using All Week 1 Vocabulary',
+      lines: [
+        { speaker: 'David', en: 'Good morning! My name is David. How are you?', es: '¡Buenos días! Me llamo David. ¿Cómo estás?' },
+        { speaker: 'Maria', en: 'Good morning! I am fine, thank you. My name is Maria.', es: '¡Buenos días! Estoy bien, gracias. Me llamo María.' },
+        { speaker: 'David', en: 'Nice to meet you. Where are you from?', es: 'Encantado de conocerte. ¿De dónde eres?' },
+        { speaker: 'Maria', en: 'I am from Colombia. I have a big family.', es: 'Soy de Colombia. Tengo una familia grande.' },
+        { speaker: 'David', en: 'How many people in your family?', es: '¿Cuántas personas hay en tu familia?' },
+        { speaker: 'Maria', en: 'Six people. My father, mother, two brothers, my husband, and I.', es: 'Seis personas. Mi padre, mi madre, dos hermanos, mi esposo y yo.' },
+        { speaker: 'David', en: 'That is a big family! What time is it now?', es: '¡Es una familia grande! ¿Qué hora es ahora?' },
+        { speaker: 'Maria', en: 'It is half past four. Would you like coffee?', es: 'Son las cuatro y media. ¿Quieres café?' },
+        { speaker: 'David', en: 'Yes, please. I like hot coffee with less sugar.', es: 'Sí, por favor. Me gusta el café caliente con menos azúcar.' },
+        { speaker: 'Maria', en: 'OK! The coffee is ready. Here you go.', es: '¡Listo! El café está listo. Aquí tienes.' },
+        { speaker: 'David', en: 'Thank you! This coffee is very delicious.', es: '¡Gracias! Este café está muy rico.' },
+        { speaker: 'Maria', en: 'You are welcome! See you tomorrow. Good night!', es: '¡De nada! Nos vemos mañana. ¡Buenas noches!' },
+      ]
+    },
+  ],
+  exercises: [
+    {
+      type: 'Week 1 Test — Translate to Spanish',
+      questions: [
+        { q: 'Hello, my name is Sofia.', a: 'Hola, me llamo Sofía.' },
+        { q: 'I have two children.', a: 'Tengo dos hijos.' },
+        { q: 'Today is Friday.', a: 'Hoy es viernes.' },
+        { q: 'This flower is red.', a: 'Esta flor es roja.' },
+        { q: 'I am hungry.', a: 'Tengo hambre.' },
+        { q: 'This costs five hundred dollars.', a: 'Esto cuesta quinientos dólares.' },
+        { q: 'My mother cooks well.', a: 'Mi madre cocina bien.' },
+        { q: 'What time is it?', a: '¿Qué hora es?' },
+        { q: 'This place is very beautiful.', a: 'Este lugar es muy hermoso.' },
+        { q: 'Sorry, I am late.', a: 'Lo siento, llego tarde.' },
+      ]
+    },
+    {
+      type: 'Translate to English',
+      questions: [
+        { q: 'Buenas tardes, ¿cómo estuvo tu día?', a: 'Good afternoon, how was your day?' },
+        { q: 'Mi padre es doctor.', a: 'My father is a doctor.' },
+        { q: 'Vendré mañana a las tres.', a: 'I will come tomorrow at three.' },
+        { q: 'Esta bolsa es muy grande y negra.', a: 'This bag is very big and black.' },
+        { q: '¿Quieres café o té?', a: 'Do you want coffee or tea?' },
+      ]
+    },
+    {
+      type: 'Match the Pairs',
+      questions: [
+        { q: 'Gracias', a: 'Thank you' },
+        { q: 'Familia', a: 'Family' },
+        { q: 'Hermano', a: 'Brother' },
+        { q: 'Lunes', a: 'Monday' },
+        { q: 'Verde', a: 'Green' },
+        { q: 'Agua', a: 'Water' },
+        { q: 'Hambre', a: 'Hunger / Hungry' },
+        { q: 'Cien', a: 'One hundred' },
+      ]
+    },
+  ],
+  speaking: [
+    { en: 'Practice: Introduce yourself completely in Spanish.', es: 'Práctica: Preséntate completamente en español — nombre, de dónde eres, familia, gustos.' },
+    { en: 'Practice: Describe your home — colors, size, rooms.', es: 'Práctica: Describe tu casa — colores, tamaño, habitaciones.' },
+    { en: 'Practice: Order food at a restaurant in Spanish.', es: 'Práctica: Pide comida en un restaurante en español.' },
+    { en: 'Practice: Tell the time, day, and date in Spanish.', es: 'Práctica: Di la hora, el día y la fecha en español.' },
+  ],
+  challenge: 'Big challenge! Do all of these in Spanish:\n1. Introduce yourself fully (5 sentences)\n2. Describe your family (5 sentences)\n3. Talk about your daily schedule (3 sentences)\n4. Order food at a restaurant (3 sentences)\n5. Have a conversation meeting someone new (5 sentences)',
+};
+
+// Placeholder for remaining days
+for (let d = 8; d <= 60; d++) {
+  if (!COURSE[d]) {
+    const isRevision = [14,21,28,35,42,49,56].includes(d);
+    COURSE[d] = {
+      day: d,
+      titleEn: isRevision ? 'Revision & Mini Test' : 'Coming Soon',
+      titleEs: isRevision ? 'Repaso y Mini Examen' : 'Próximamente',
+      goal: isRevision ? 'Review everything from this week and test your knowledge.' : 'This day will be available soon.',
+      isRevision: isRevision,
+      words: [],
+      patterns: [],
+      conversations: [],
+      exercises: [],
+      speaking: [],
+      challenge: '',
+    };
+  }
+}
+
+// ====== APP LOGIC ======
+let currentDay = 1;
+const completed = JSON.parse(localStorage.getItem('spanish_course_completed') || '{}');
+
+function buildSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  let html = '';
+  WEEKS.forEach(w => {
+    const isOpen = w.days.includes(currentDay);
+    html += '<div class="week-group">' +
+      '<div class="week-header ' + (isOpen ? 'open' : '') + '" onclick="toggleWeek(this)">' +
+        '<span>Week ' + w.num + ': ' + w.title + '</span>' +
+        '<span class="arrow">▶</span>' +
+      '</div>' +
+      '<div class="week-days ' + (isOpen ? 'open' : '') + '">';
+    w.days.forEach(d => {
+      const day = COURSE[d];
+      if (!day) return;
+      const active = d === currentDay ? 'active' : '';
+      const done = completed[d] ? 'done' : '';
+      html += '<div class="day-link ' + active + '" onclick="goToDay(' + d + ')">' +
+        '<span class="check ' + done + '">' + (completed[d] ? '✓' : '') + '</span>' +
+        '<span>Day ' + d + ': ' + day.titleEn + '</span>' +
+      '</div>';
+    });
+    html += '</div></div>';
+  });
+  nav.innerHTML = html;
+  updateProgress();
+}
+
+function toggleWeek(el) {
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+
+function updateProgress() {
+  const total = 60;
+  const done = Object.keys(completed).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = done + '/' + total + ' days completed (' + pct + '%)';
+}
+
+function goToDay(d) {
+  currentDay = d;
+  renderDay(d);
+  buildSidebar();
+  document.getElementById('topbarTitle').textContent = 'Day ' + d + ': ' + COURSE[d].titleEn;
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  window.scrollTo(0, 0);
+}
+
+function markComplete(d) {
+  completed[d] = true;
+  localStorage.setItem('spanish_course_completed', JSON.stringify(completed));
+  buildSidebar();
+  if (d < 60) goToDay(d + 1);
+}
+
+function renderDay(d) {
+  const day = COURSE[d];
+  const content = document.getElementById('content');
+  let html = '';
+
+  // Header
+  html += '<div class="day-header">' +
+    '<div class="day-number">Day ' + day.day + ' / 60</div>' +
+    '<h1 class="day-title">' + day.titleEn + ' — ' + day.titleEs + '</h1>' +
+    '<div class="day-goal"><strong>Today\'s Goal:</strong> ' + day.goal + '</div>' +
+  '</div>';
+
+  // Words Section
+  if (day.words && day.words.length > 0) {
+    html += '<div class="section section-words">' +
+      '<div class="section-header"><span class="icon">📖</span> Daily Lesson — Today\'s Words <span class="time">30 min</span></div>' +
+      '<div class="section-body">' +
+        '<table class="word-table">' +
+          '<thead><tr><th>#</th><th>English</th><th>Español</th><th>Pronunciation</th></tr></thead>' +
+          '<tbody>';
+    day.words.forEach((w, i) => {
+      html += '<tr>' +
+        '<td>' + (i+1) + '</td>' +
+        '<td><span class="word-en">' + w.en + '</span>' +
+          '<ul class="word-examples">';
+      w.ex.forEach(e => {
+        html += '<li>' + e.en + '<span class="es-trans">' + e.es + ' <button class="speak-btn sm" data-text="' + escAttr(e.es) + '" onclick="event.stopPropagation();speakFromEl(this)">🔊</button></span></li>';
+      });
+      html += '</ul></td>' +
+        '<td class="word-es">' + w.es + ' <button class="speak-btn sm" data-text="' + escAttr(w.es) + '" onclick="event.stopPropagation();speakFromEl(this)">🔊</button></td>' +
+        '<td class="word-pron">' + w.pron + '</td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+
+  // Patterns Section (Instant Memory Cards + Grammar Decoder)
+  if (day.patterns && day.patterns.length > 0) {
+    html += '<div class="section section-pattern">' +
+      '<div class="section-header"><span class="icon">🔤</span> Instant Memory Cards — Patterns & Grammar <span class="time">30 min</span></div>' +
+      '<div class="section-body">';
+    day.patterns.forEach(p => {
+      html += '<div class="pattern-box">' +
+        '<div class="pattern-en">' + p.en + '</div>' +
+        '<div class="pattern-arrow">⬇</div>' +
+        '<div class="pattern-es">' + p.es + '</div>';
+      if (p.grammar) {
+        html += '<div class="pattern-grammar">🔍 Grammar: ' + p.grammar + '</div>';
+      }
+      html += '</div>' +
+      '<ul class="pattern-examples">';
+      p.examples.forEach(e => {
+        html += '<li><span class="en">' + e.en + '</span><span class="es">' + e.es + ' <button class="speak-btn sm" data-text="' + escAttr(e.es) + '" onclick="event.stopPropagation();speakFromEl(this)">🔊</button></span></li>';
+      });
+      html += '</ul>';
+    });
+    html += '</div></div>';
+  }
+
+  // Conversations Section
+  if (day.conversations && day.conversations.length > 0) {
+    html += '<div class="section section-convo">' +
+      '<div class="section-header"><span class="icon">💬</span> Real Conversation Mode <span class="time">30 min</span></div>' +
+      '<div class="section-body">';
+    day.conversations.forEach((c, ci) => {
+      html += '<div class="convo" id="convo-' + d + '-' + ci + '">' +
+        '<div class="convo-title">' + c.title + ' <button class="convo-play-btn" id="convoPlay-' + d + '-' + ci + '" onclick="playConvo(' + d + ',' + ci + ')">▶ Play</button></div>';
+      c.lines.forEach(l => {
+        html += '<div class="convo-line">' +
+          '<span class="convo-speaker">' + l.speaker + ':</span>' +
+          '<span>' + l.en + '</span>' +
+          '<span class="convo-es">' + l.es + ' <button class="speak-btn sm" data-text="' + escAttr(l.es) + '" onclick="event.stopPropagation();speakFromEl(this)">🔊</button></span>' +
+        '</div>';
+      });
+      html += '</div>';
+    });
+    html += '</div></div>';
+  }
+
+  // Exercises Section (Progress Evaluator)
+  if (day.exercises && day.exercises.length > 0) {
+    html += '<div class="section section-exercise">' +
+      '<div class="section-header"><span class="icon">✏️</span> Progress Evaluator — Exercises <span class="time">30 min</span></div>' +
+      '<div class="section-body">';
+    day.exercises.forEach(ex => {
+      html += '<div class="exercise">' +
+        '<div class="exercise-type">' + ex.type + '</div>';
+      ex.questions.forEach((q, i) => {
+        if (q.hint) {
+          html += '<div class="exercise-q">' + (i+1) + '. ' + q.q + ' <span class="exercise-hint">(' + q.hint + ')</span></div>';
+        } else {
+          html += '<div class="exercise-q">' + (i+1) + '. ' + q.q + '</div>';
+        }
+      });
+      html += '<details class="answer-key"><summary>Show Answers</summary><div class="answers">';
+      ex.questions.forEach((q, i) => {
+        html += (i+1) + '. ' + q.a + '<br>';
+      });
+      html += '</div></details></div>';
+    });
+    html += '</div></div>';
+  }
+
+  // Speaking Practice (Immersion Engine)
+  if (day.speaking && day.speaking.length > 0) {
+    html += '<div class="section section-speak">' +
+      '<div class="section-header"><span class="icon">🗣️</span> Immersion Engine — Speaking Practice <span class="time">15 min</span></div>' +
+      '<div class="section-body">';
+    day.speaking.forEach(s => {
+      html += '<div class="speak-item"><div class="speak-item-wrap">' +
+        '<div class="speak-item-content">' + s.en + '<span class="es-text">' + s.es + '</span></div>' +
+        '<div class="speak-item-btns">' +
+          '<button class="speak-btn" data-text="' + escAttr(s.es) + '" onclick="event.stopPropagation();speakFromEl(this)" title="Listen">🔊</button>' +
+          '<button class="mic-btn" data-text="' + escAttr(s.es) + '" onclick="event.stopPropagation();startMic(this)" title="Speak & check">🎤</button>' +
+        '</div></div></div>';
+    });
+    html += '</div></div>';
+  }
+
+  // Challenge
+  if (day.challenge) {
+    html += '<div class="section section-challenge">' +
+      '<div class="section-header"><span class="icon">🎯</span> Daily Challenge <span class="time">15 min</span></div>' +
+      '<div class="section-body">' +
+        '<div class="challenge-text" style="white-space:pre-line">' + day.challenge + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  // Coming Soon placeholder for empty days
+  if (!day.words.length && !day.isRevision && !day.conversations.length && !day.exercises.length) {
+    html += '<div class="section">' +
+      '<div class="section-header" style="background: var(--bg); justify-content: center;">' +
+        '<span class="icon">🚧</span> This day is coming soon! Check back later.' +
+      '</div>' +
+    '</div>';
+  }
+
+  // Complete + Nav
+  html += '<div class="complete-section">' +
+    '<button class="btn btn-success" onclick="markComplete(' + d + ')" style="margin:0 auto;font-size:16px;padding:12px 32px;">' +
+      '✅ Day ' + d + ' Complete — Mark as Done' +
+    '</button>' +
+  '</div>';
+
+  html += '<div class="day-nav">' +
+    (d > 1 ? '<button class="btn btn-outline" onclick="goToDay(' + (d-1) + ')">← Day ' + (d-1) + '</button>' : '<span></span>') +
+    (d < 60 ? '<button class="btn btn-primary" onclick="goToDay(' + (d+1) + ')">Day ' + (d+1) + ' →</button>' : '<span></span>') +
+  '</div>';
+
+  content.innerHTML = html;
+}
+
+function printDay() {
+  window.print();
+}
+
+function printWeek() {
+  const week = WEEKS.find(w => w.days.includes(currentDay));
+  if (!week) return;
+  const content = document.getElementById('content');
+  const saved = currentDay;
+  let html = '';
+  week.days.forEach((d, i) => {
+    if (i > 0) html += '<div class="print-day-break"></div>';
+    currentDay = d;
+    renderDay(d);
+    html += content.innerHTML;
+  });
+  content.innerHTML = html;
+  currentDay = saved;
+  setTimeout(function() {
+    window.print();
+    setTimeout(function() {
+      renderDay(currentDay);
+    }, 500);
+  }, 100);
+}
+
+// ====== VOICE ENGINE ======
+function escAttr(s) {
+  return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function getRate() {
+  var sel = document.getElementById('speedControl');
+  return sel ? parseFloat(sel.value) : 0.8;
+}
+
+function speakText(text, lang) {
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = lang || 'es-ES';
+  u.rate = getRate();
+  var voices = window.speechSynthesis.getVoices();
+  var prefix = (lang && lang.startsWith('en')) ? 'en' : 'es';
+  var match = voices.find(function(v) { return v.lang.startsWith(prefix); });
+  if (match) u.voice = match;
+  window.speechSynthesis.speak(u);
+  return u;
+}
+
+function speakFromEl(el) {
+  var text = el.dataset.text;
+  var lang = el.dataset.lang || 'es-ES';
+  el.classList.add('playing');
+  var u = speakText(text, lang);
+  u.onend = function() { el.classList.remove('playing'); };
+  u.onerror = function() { el.classList.remove('playing'); };
+}
+
+var convoPlaying = false;
+function playConvo(dayNum, convoIdx) {
+  var convo = COURSE[dayNum].conversations[convoIdx];
+  if (!convo) return;
+  var btn = document.getElementById('convoPlay-' + dayNum + '-' + convoIdx);
+  var convoEl = document.getElementById('convo-' + dayNum + '-' + convoIdx);
+  var lineEls = convoEl ? convoEl.querySelectorAll('.convo-line') : [];
+
+  if (convoPlaying) {
+    window.speechSynthesis.cancel();
+    convoPlaying = false;
+    if (btn) { btn.textContent = '▶ Play'; btn.classList.remove('playing-convo'); }
+    lineEls.forEach(function(el) { el.classList.remove('convo-line-highlight'); });
+    return;
+  }
+
+  convoPlaying = true;
+  if (btn) { btn.textContent = '⏹ Stop'; btn.classList.add('playing-convo'); }
+  var i = 0;
+
+  function next() {
+    if (!convoPlaying || i >= convo.lines.length) {
+      convoPlaying = false;
+      if (btn) { btn.textContent = '▶ Play'; btn.classList.remove('playing-convo'); }
+      lineEls.forEach(function(el) { el.classList.remove('convo-line-highlight'); });
+      return;
+    }
+    lineEls.forEach(function(el, idx) {
+      if (idx === i) el.classList.add('convo-line-highlight');
+      else el.classList.remove('convo-line-highlight');
+    });
+    if (lineEls[i]) lineEls[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var u = speakText(convo.lines[i].es, 'es-ES');
+    i++;
+    u.onend = function() { setTimeout(next, 500); };
+    u.onerror = function() {
+      convoPlaying = false;
+      if (btn) { btn.textContent = '▶ Play'; btn.classList.remove('playing-convo'); }
+      lineEls.forEach(function(el) { el.classList.remove('convo-line-highlight'); });
+    };
+  }
+  next();
+}
+
+// Speech Recognition
+var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function startMic(btn) {
+  if (!SpeechRecognition) {
+    alert('Speech recognition is not supported in this browser. Use Chrome or Safari.');
+    return;
+  }
+  var expected = btn.dataset.text;
+  btn.classList.add('recording');
+
+  var oldResult = btn.parentElement.querySelector('.mic-result');
+  if (oldResult) oldResult.remove();
+
+  var recognition = new SpeechRecognition();
+  recognition.lang = 'es-ES';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 3;
+
+  recognition.onresult = function(event) {
+    btn.classList.remove('recording');
+    var results = [];
+    for (var r = 0; r < event.results[0].length; r++) {
+      results.push(event.results[0][r].transcript.toLowerCase());
+    }
+    var expectedClean = expected.toLowerCase().replace(/[¿¡.,!?;:]/g, '').trim();
+    var matched = results.some(function(r) {
+      var rClean = r.replace(/[¿¡.,!?;:]/g, '').trim();
+      return rClean === expectedClean || strSimilarity(rClean, expectedClean) > 0.65;
+    });
+
+    var el = document.createElement('span');
+    el.className = 'mic-result ' + (matched ? 'good' : 'try-again');
+    if (matched) {
+      el.textContent = '✓ Great pronunciation!';
+    } else {
+      el.textContent = '✗ Try again';
+      if (results[0]) el.textContent += ' (heard: "' + results[0] + '")';
+    }
+    btn.parentElement.appendChild(el);
+    setTimeout(function() { if (el.parentElement) el.remove(); }, 6000);
+  };
+
+  recognition.onerror = function() {
+    btn.classList.remove('recording');
+    var el = document.createElement('span');
+    el.className = 'mic-result try-again';
+    el.textContent = 'Could not hear you. Try again.';
+    btn.parentElement.appendChild(el);
+    setTimeout(function() { if (el.parentElement) el.remove(); }, 4000);
+  };
+
+  recognition.onend = function() { btn.classList.remove('recording'); };
+  recognition.start();
+}
+
+function strSimilarity(s1, s2) {
+  var longer = s1.length >= s2.length ? s1 : s2;
+  var shorter = s1.length >= s2.length ? s2 : s1;
+  if (longer.length === 0) return 1.0;
+  var costs = [];
+  for (var i = 0; i <= longer.length; i++) {
+    var lastVal = i;
+    for (var j = 0; j <= shorter.length; j++) {
+      if (i === 0) { costs[j] = j; }
+      else if (j > 0) {
+        var newVal = costs[j - 1];
+        if (longer[i - 1] !== shorter[j - 1]) newVal = Math.min(newVal, lastVal, costs[j]) + 1;
+        costs[j - 1] = lastVal;
+        lastVal = newVal;
+      }
+    }
+    if (i > 0) costs[shorter.length] = lastVal;
+  }
+  return (longer.length - costs[shorter.length]) / longer.length;
+}
+
+// Load voices early
+if (window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+  if (window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = function() { window.speechSynthesis.getVoices(); };
+  }
+}
+
+// Service Worker Registration
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(function() {});
+}
+
+// iOS safe area padding
+if (window.navigator.standalone) {
+  document.body.style.paddingTop = 'env(safe-area-inset-top)';
+}
+
+// Init
+goToDay(1);
+buildSidebar();
+</script>
+</body>
+</html>
